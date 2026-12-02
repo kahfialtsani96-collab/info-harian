@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Currency Rates to Rupiah Today — USD, EUR, GBP, JPY, SGD (BI, Dec 1, 2026)</title>
+<meta name="description" content="World currency rates to rupiah today (Bank Indonesia, Dec 1, 2026): USD Rp 18,392, EUR Rp 20,068, GBP Rp 24,042, JPY Rp 115, SGD Rp 14,260, AUD Rp 12,224, CNY Rp 2,764. Plus converter.">
+<link rel="canonical" href="https://info-harian.vercel.app/en/world-currency-rates.html">
+  <link rel="alternate" hreflang="en" href="https://info-harian.vercel.app/en/world-currency-rates.html" />
+  <link rel="alternate" hreflang="id" href="https://info-harian.vercel.app/kurs-mata-uang-dunia.html" />
+  <link rel="alternate" hreflang="x-default" href="https://info-harian.vercel.app/index.html" />
+<link rel="stylesheet" href="/style.css">
+<!-- ANALITIK PENGUNJUNG (Google Analytics 4, ID G-LFTZCWL0M7 — properti "Info Harian" dibuat 2 Des 2026 di akun mutsani.kahfi@gmail.com. Vercel Web Analytics TIDAK dipakai lagi: script-nya 404 di deployment drag-and-drop. Jangan hapus: tanpanya tidak ada data pengunjung.) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFTZCWL0M7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LFTZCWL0M7');
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<div class="brand"><a href="/en/index.html">Daily Info Indonesia</a><span class="tagline">Prices, rates, holidays &amp; aid, updated daily</span></div>
+</div></header>
+<nav class="main"><div class="wrap">
+<a href="/en/index.html">Home</a>
+<a href="/en/gold-price.html">Gold Price</a>
+<a href="/en/world-gold-price.html">World Gold</a>
+<a href="/en/bitcoin-price.html">Bitcoin</a>
+<a href="/en/fuel-prices.html">Fuel Prices</a>
+<a href="/en/brent-oil-price.html">Brent Oil</a>
+<a href="/en/usd-to-idr.html">USD to IDR</a>
+<a href="/en/world-currency-rates.html" class="active">World Rates</a>
+<a href="/en/indonesia-holidays.html">Holidays</a>
+<a href="/en/prayer-times.html">Prayer Times</a>
+<span class="lang"><a href="/kurs-mata-uang-dunia.html">ID</a></span>
+</div></nav>
+<main class="wrap">
+<h1>World currency rates today</h1>
+
+<p class="lead">Major world currencies against the Indonesian rupiah — Bank Indonesia reference rates, 1 December 2026.</p>
+<p class="updated">Data: 1 December 2026 (Bank Indonesia — transaction rates &amp; non-USD/IDR reference rates).</p>
+<!-- SLOT IKLAN ADSENSE: tempel kode unit iklan di sini -->
+<div class="ad-slot" role="complementary" aria-label="Slot iklan"></div>
+<table class="data">
+<tr><th>Currency</th><th>Code</th><th>Mid rate (Rp)</th></tr>
+<tr><td>US Dollar</td><td>USD</td><td class="num">18,392.00</td></tr>
+<tr><td>Euro</td><td>EUR</td><td class="num">20,068.43</td></tr>
+<tr><td>British Pound</td><td>GBP</td><td class="num">24,042.02</td></tr>
+<tr><td>Japanese Yen (per 1 yen)</td><td>JPY</td><td class="num">115.12</td></tr>
+<tr><td>Singapore Dollar</td><td>SGD</td><td class="num">14,259.58</td></tr>
+<tr><td>Australian Dollar</td><td>AUD</td><td class="num">12,224.24</td></tr>
+<tr><td>Chinese Yuan</td><td>CNY</td><td class="num">2,764.40</td></tr>
+</table>
+<p>These are Bank Indonesia reference rates for 1 December 2026. For the Japanese yen, Bank Indonesia sets Rp 11,512.27 per 100 yen — the table above already divides that into Rp 115.12 per 1 yen.</p>
+<div class="converter">
+<p><strong>Currency to rupiah converter</strong></p>
+<label for="amt">Amount</label>
+<input id="amt" type="number" value="100" min="0" oninput="hitungKursDuniaEn()">
+<label for="cur">Currency</label>
+<select id="cur" onchange="hitungKursDuniaEn()">
+<option value="USD">USD — US Dollar</option>
+<option value="EUR">EUR — Euro</option>
+<option value="GBP">GBP — British Pound</option>
+<option value="JPY">JPY — Japanese Yen</option>
+<option value="SGD">SGD — Singapore Dollar</option>
+<option value="AUD">AUD — Australian Dollar</option>
+<option value="CNY">CNY — Chinese Yuan</option>
+</select>
+<p class="result" id="hasilRates">Rp 1,839,200</p>
+<p style="font-size:14px;color:#6b7280;">This calculator uses Bank Indonesia reference rates of 1 December 2026 and is not a live rate. Banks and money changers use buying and selling rates that differ from the mid rate.</p>
+</div>
+
+<script>
+var KURS_DUNIA_EN = {USD: 18392, EUR: 20068.43, GBP: 24042.02, JPY: 115.12, SGD: 14259.58, AUD: 12224.24, CNY: 2764.40};
+function hitungKursDuniaEn() {
+  var jml = parseFloat(document.getElementById('amt').value) || 0;
+  var kode = document.getElementById('cur').value;
+  var idr = jml * KURS_DUNIA_EN[kode];
+  document.getElementById('hasilRates').textContent =
+    'Rp ' + Math.round(idr).toLocaleString('en-US');
+}
+</script>
+
+<!-- SLOT IKLAN ADSENSE: tempel kode unit iklan di sini -->
+<div class="ad-slot box" role="complementary" aria-label="Slot iklan"></div>
+<div class="note"><strong>Note:</strong> the figures on this page are the 1 December 2026 reference rates. For transactions, use your bank or money changer rate, and check the <a href="https://www.bi.go.id/en/statistik/informasi-kurs/kurs-acuan-non-usd-idr/Default.aspx" target="_blank" rel="noopener">official Bank Indonesia rates</a> for the latest data.</div>
+<div class="related"><strong>See also:</strong>
+<a href="/en/usd-to-idr.html">USD to IDR today + converter</a>
+<a href="/en/world-gold-price.html">World gold price today</a>
+<a href="/en/index.html">Home</a></div>
+
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols"><a href="/en/index.html">Home</a> · <a href="/index.html">Versi Bahasa Indonesia</a></div>
+<p>Daily Info Indonesia is a daily practical-information site. Data may change — always check official sources.</p>
+<p>&copy; 2026 Daily Info Indonesia. Data per 2 Desember 2026 kecuali dinyatakan lain.</p>
+</div></footer>
+</body>
+</html>

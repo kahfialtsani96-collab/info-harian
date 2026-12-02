@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs Mata Uang Dunia ke Rupiah Hari Ini — USD, EUR, GBP, JPY, SGD (BI, 1 Des 2026)</title>
+<meta name="description" content="Kurs mata uang dunia ke rupiah hari ini (Bank Indonesia, 1 Des 2026): USD Rp 18.392, EUR Rp 20.068, GBP Rp 24.042, JPY Rp 115, SGD Rp 14.260, AUD Rp 12.224, CNY Rp 2.764. Plus kalkulator.">
+<link rel="canonical" href="https://info-harian.vercel.app/kurs-mata-uang-dunia.html">
+  <link rel="alternate" hreflang="id" href="https://info-harian.vercel.app/kurs-mata-uang-dunia.html" />
+  <link rel="alternate" hreflang="en" href="https://info-harian.vercel.app/en/world-currency-rates.html" />
+  <link rel="alternate" hreflang="x-default" href="https://info-harian.vercel.app/index.html" />
+<link rel="stylesheet" href="/style.css">
+<!-- ANALITIK PENGUNJUNG (Google Analytics 4, ID G-LFTZCWL0M7 — properti "Info Harian" dibuat 2 Des 2026 di akun mutsani.kahfi@gmail.com. Vercel Web Analytics TIDAK dipakai lagi: script-nya 404 di deployment drag-and-drop. Jangan hapus: tanpanya tidak ada data pengunjung.) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFTZCWL0M7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LFTZCWL0M7');
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<div class="brand"><a href="/index.html">Info Harian</a><span class="tagline">Harga, kurs, libur &amp; bansos hari ini</span></div>
+</div></header>
+<nav class="main"><div class="wrap">
+<a href="/index.html">Beranda</a>
+<a href="/harga-emas.html">Harga Emas</a>
+<a href="/harga-emas-dunia.html">Emas Dunia</a>
+<a href="/harga-bitcoin.html">Bitcoin</a>
+<a href="/harga-bbm.html">Harga BBM</a>
+<a href="/harga-minyak-dunia.html">Minyak Dunia</a>
+<a href="/kurs-dollar.html">Kurs Dollar</a>
+<a href="/kurs-mata-uang-dunia.html" class="active">Kurs Dunia</a>
+<a href="/libur-sekolah.html">Libur Sekolah</a>
+<a href="/jadwal-sholat.html">Jadwal Sholat</a>
+<a href="/cek-bsu.html">Cek BSU</a>
+<a href="/cpns-2026.html">CPNS 2026</a>
+<span class="lang"><a href="/en/world-currency-rates.html">EN</a></span>
+</div></nav>
+<main class="wrap">
+<h1>Kurs mata uang dunia hari ini</h1>
+
+<p class="lead">Kurs mata uang utama dunia terhadap rupiah — kurs acuan Bank Indonesia, 1 Desember 2026.</p>
+<p class="updated">Data: 1 Desember 2026 (Bank Indonesia — kurs transaksi &amp; kurs acuan non-USD/IDR).</p>
+<!-- SLOT IKLAN ADSENSE: tempel kode unit iklan di sini -->
+<div class="ad-slot" role="complementary" aria-label="Slot iklan"></div>
+<table class="data">
+<tr><th>Mata uang</th><th>Kode</th><th>Kurs tengah (Rp)</th></tr>
+<tr><td>Dollar Amerika Serikat</td><td>USD</td><td class="num">18.392,00</td></tr>
+<tr><td>Euro</td><td>EUR</td><td class="num">20.068,43</td></tr>
+<tr><td>Poundsterling Inggris</td><td>GBP</td><td class="num">24.042,02</td></tr>
+<tr><td>Yen Jepang (per 1 yen)</td><td>JPY</td><td class="num">115,12</td></tr>
+<tr><td>Dollar Singapura</td><td>SGD</td><td class="num">14.259,58</td></tr>
+<tr><td>Dollar Australia</td><td>AUD</td><td class="num">12.224,24</td></tr>
+<tr><td>Yuan Tiongkok</td><td>CNY</td><td class="num">2.764,40</td></tr>
+</table>
+<p>Kurs di atas adalah kurs acuan Bank Indonesia tanggal 1 Desember 2026. Untuk yen Jepang, Bank Indonesia menetapkan Rp 11.512,27 per 100 yen — di tabel di atas sudah dibagi menjadi Rp 115,12 per 1 yen.</p>
+<div class="converter">
+<p><strong>Kalkulator mata uang ke rupiah</strong></p>
+<label for="jml">Jumlah</label>
+<input id="jml" type="number" value="100" min="0" oninput="hitungKursDunia()">
+<label for="mata">Mata uang</label>
+<select id="mata" onchange="hitungKursDunia()">
+<option value="USD">USD — Dollar AS</option>
+<option value="EUR">EUR — Euro</option>
+<option value="GBP">GBP — Poundsterling</option>
+<option value="JPY">JPY — Yen Jepang</option>
+<option value="SGD">SGD — Dollar Singapura</option>
+<option value="AUD">AUD — Dollar Australia</option>
+<option value="CNY">CNY — Yuan Tiongkok</option>
+</select>
+<p class="result" id="hasilKurs">Rp 1.839.200</p>
+<p style="font-size:14px;color:#6b7280;">Kalkulator ini memakai kurs acuan Bank Indonesia 1 Desember 2026 dan bukan kurs real-time. Bank dan money changer memakai kurs jual dan kurs beli yang berbeda dengan kurs tengah.</p>
+</div>
+
+<script>
+var KURS_DUNIA = {USD: 18392, EUR: 20068.43, GBP: 24042.02, JPY: 115.12, SGD: 14259.58, AUD: 12224.24, CNY: 2764.40};
+function hitungKursDunia() {
+  var jml = parseFloat(document.getElementById('jml').value) || 0;
+  var kode = document.getElementById('mata').value;
+  var idr = jml * KURS_DUNIA[kode];
+  document.getElementById('hasilKurs').textContent =
+    'Rp ' + Math.round(idr).toLocaleString('id-ID');
+}
+</script>
+
+<!-- SLOT IKLAN ADSENSE: tempel kode unit iklan di sini -->
+<div class="ad-slot box" role="complementary" aria-label="Slot iklan"></div>
+<div class="note"><strong>Catatan:</strong> angka di halaman ini adalah kurs acuan 1 Desember 2026. Untuk transaksi, gunakan kurs bank atau money changer Anda, dan periksa <a href="https://www.bi.go.id/id/statistik/informasi-kurs/transaksi-bi/Default.aspx" target="_blank" rel="noopener">kurs resmi Bank Indonesia</a> untuk data terbaru.</div>
+<div class="related"><strong>Lihat juga:</strong>
+<a href="/kurs-dollar.html">Kurs dollar hari ini + kalkulator</a>
+<a href="/harga-emas-dunia.html">Harga emas dunia hari ini</a>
+<a href="/index.html">Beranda</a></div>
+
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols"><a href="/tentang.html">Tentang</a> · <a href="/kontak.html">Kontak</a> · <a href="/kebijakan-privasi.html">Kebijakan Privasi</a></div>
+<p>Info Harian adalah situs informasi praktis harian. Data dapat berubah — selalu periksa sumber resmi.</p>
+<p>&copy; 2026 Info Harian. Data per 2 Desember 2026 kecuali dinyatakan lain.</p>
+</div></footer>
+</body>
+</html>
