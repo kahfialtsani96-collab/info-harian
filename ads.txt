@@ -1,5 +1,3 @@
 # ads.txt — Info Harian
-# File ini diisi SETELAH akun Google AdSense disetujui.
-# Ganti baris contoh di bawah dengan ID penayang (publisher ID) Anda:
-# google.com, pub-0000000000000000, DIRECT, f8
-# (Hapus tanda # di depan baris google.com di atas dan isi pub-ID yang benar.)
+# ID penayang AdSense Bos: pub-1509742746435785 (diisi 4 Des 2026 setelah akun AdSense diaktifkan kembali).
+google.com, pub-1509742746435785, DIRECT, f08c47fec0942fa0
