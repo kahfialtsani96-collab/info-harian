@@ -46,10 +46,33 @@ def ad_slot(box=False):
             f'<div class="{cls}" role="complementary" aria-label="Slot iklan"></div>')
 
 
+# Gambar hero di-hotlink dari sumber aslinya (Wikimedia Commons / Flickr / Rawpixel,
+# semua bebas lisensi, atribusi di caption). Alasan: push file biner JPG lewat
+# GitHub MCP tidak bisa (push-files hanya UTF-8); upload via browser butuh laptop
+# Ketua online. File lokal di images/ tetap disimpan sebagai cadangan + bukti
+# lisensi (lihat images/SUMBER-GAMBAR.md). Bila nanti file lokal berhasil di-push
+# ke repo, ganti lagi ke path /images/...
+REMOTE_IMG = {
+    "jakarta-skyline.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Jakarta_Skyline_Part_2.jpg/1280px-Jakarta_Skyline_Part_2.jpg",
+    "emas-batangan.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/400-oz-Gold-Bars-AB-01.jpg/1280px-400-oz-Gold-Bars-AB-01.jpg",
+    "emas-dunia.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/UBS_gold_bars_with_mirrors.jpg/1280px-UBS_gold_bars_with_mirrors.jpg",
+    "bitcoin.jpg": "https://live.staticflickr.com/5544/10307542203_8ecae47c05_b.jpg",
+    "spbu.jpg": "https://live.staticflickr.com/3748/12697998334_5fb15a5897_b.jpg",
+    "minyak-brent.jpg": "https://live.staticflickr.com/65535/54558886845_f101b1ff47_b.jpg",
+    "dollar.jpg": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg2NTgzNTAtaW1hZ2Uta3d2djhsbzIuanBn.jpg",
+    "kurs-dunia.jpg": "https://live.staticflickr.com/3294/5857220614_2dab24d89a_b.jpg",
+    "libur-sekolah.jpg": "https://live.staticflickr.com/4113/4837735722_78661eabf7_b.jpg",
+    "masjid-istiqlal.jpg": "https://live.staticflickr.com/6034/6217081311_bbd544b0e4_b.jpg",
+    "pekerja.jpg": "https://live.staticflickr.com/5043/5279325617_09c46cd325_b.jpg",
+    "monas.jpg": "https://live.staticflickr.com/8515/8523747760_2d95fa2bb1_b.jpg",
+}
+
+
 def hero(img, alt, credit, pos="center"):
     """Gambar pembuka halaman (hero) + kredit sumber (lisensi bebas, lihat images/SUMBER-GAMBAR.md).
     pos: posisi crop (object-position) — "top" untuk gambar potret seperti Monas."""
-    return ('<figure class="hero"><img src="/images/' + img + '" alt="' + alt +
+    src = REMOTE_IMG.get(img, "/images/" + img)
+    return ('<figure class="hero"><img src="' + src + '" alt="' + alt +
             '" loading="lazy" style="object-position:' + pos + '"><figcaption>' + credit + '</figcaption></figure>')
 
 
