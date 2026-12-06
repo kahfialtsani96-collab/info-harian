@@ -82,6 +82,10 @@ p { margin: 10px 0; }
 .card .label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
 .card .value { font-size: 22px; font-weight: 800; color: var(--navy); margin: 2px 0; }
 .card .desc { font-size: 14px; color: #4b5563; }
+/* Gambar pembuka halaman (hero) */
+.hero { margin: 16px 0 4px; }
+.hero img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; background: #e5e7eb; }
+.hero figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 table.data { width: 100%; border-collapse: collapse; background: #fff; margin: 14px 0; font-size: 16px; display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 table.data th, table.data td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; }
 table.data th { background: var(--navy); color: #fff; }

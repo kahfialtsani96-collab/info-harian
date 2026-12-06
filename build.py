@@ -46,6 +46,13 @@ def ad_slot(box=False):
             f'<div class="{cls}" role="complementary" aria-label="Slot iklan"></div>')
 
 
+def hero(img, alt, credit, pos="center"):
+    """Gambar pembuka halaman (hero) + kredit sumber (lisensi bebas, lihat images/SUMBER-GAMBAR.md).
+    pos: posisi crop (object-position) — "top" untuk gambar potret seperti Monas."""
+    return ('<figure class="hero"><img src="/images/' + img + '" alt="' + alt +
+            '" loading="lazy" style="object-position:' + pos + '"><figcaption>' + credit + '</figcaption></figure>')
+
+
 def nav_html(current, lang, counterpart=None):
     items = NAV_ID if lang == "id" else NAV_EN
     out = ['<nav class="main"><div class="wrap">']
@@ -152,6 +159,7 @@ def write(slug, html):
 def page_index_id():
     body = f"""
 <p class="lead">Info praktis yang dicari orang Indonesia setiap hari: harga emas, harga BBM, kurs dollar, jadwal libur sekolah, cara cek BSU, dan info CPNS 2026 — diringkas di satu tempat.</p>
+{hero("jakarta-skyline.jpg", "Langit kota Jakarta saat senja", "Foto: Yohanes Budiyanto, Wikimedia Commons (CC BY 2.0)")}
 <p class="updated">Terakhir diperbarui: 6 Desember 2026. Harga dan jadwal dapat berubah — periksa sumber resmi.</p>
 {ad_slot()}
 <h2>Ringkasan hari ini</h2>
@@ -194,6 +202,7 @@ def page_index_id():
 def page_emas_id():
     body = f"""
 <p class="lead">Harga emas per gram di Indonesia — data Pegadaian per 5 Desember 2026.</p>
+{hero("emas-batangan.jpg", "Batangan emas", "Foto: Andrzej Barabasz, Wikimedia Commons (CC BY-SA 4.0)")}
 <p class="updated">Data: 5 Desember 2026 (Pegadaian). Harga emas berubah setiap hari.</p>
 {ad_slot()}
 <table class="data">
@@ -240,6 +249,7 @@ def page_emas_id():
 def page_bbm_id():
     body = f"""
 <p class="lead">Harga BBM per liter di Indonesia — data Pertamina per 1 Desember 2026.</p>
+{hero("spbu.jpg", "SPBU", "Foto: Sean MacEntee, Flickr (CC BY 2.0)")}
 <p class="updated">Data: 1 Desember 2026 (Pertamina). Harga dapat berubah mengikuti kebijakan pemerintah.</p>
 {ad_slot()}
 <table class="data">
@@ -301,6 +311,7 @@ function hitungKurs() {
 def page_kurs_id():
     body = f"""
 <p class="lead">Nilai tukar rupiah terhadap dollar Amerika Serikat hari ini.</p>
+{hero("dollar.jpg", "Uang kertas dollar AS", "Foto: Rawpixel (CC0)")}
 <p class="updated">Data: 6 Desember 2026. Kurs berfluktuasi setiap hari.</p>
 {ad_slot()}
 <div class="converter">
@@ -352,6 +363,7 @@ def page_kurs_id():
 def page_libur_id():
     body = f"""
 <p class="lead">Jadwal libur sekolah semester ganjil dan libur Natal &amp; Tahun Baru 2026/2027.</p>
+{hero("libur-sekolah.jpg", "Gedung sekolah", "Foto: matsuyuki, Flickr (CC BY-SA 2.0)")}
 <p class="updated">Data: 1 Desember 2026. Jadwal dapat berbeda antar daerah dan sekolah.</p>
 {ad_slot()}
 <h2>Libur sekolah semester ganjil</h2>
@@ -400,6 +412,7 @@ def page_libur_id():
 def page_bsu_id():
     body = f"""
 <p class="lead">Bantuan Subsidi Upah (BSU) 2026 sebesar Rp 900.000 — jadwal pencairan, syarat umum, dan cara cek status penerima di kanal resmi.</p>
+{hero("pekerja.jpg", "Pekerja garmen di pabrik", "Foto: Kheel Center, Cornell University Library, Flickr (CC BY 2.0)")}
 <p class="updated">Data: 1 Desember 2026 (Kemnaker). BSU 2026 = Rp 300.000 per bulan × 3 bulan (Oktober–Desember 2026), dibayarkan sekaligus Rp 900.000.</p>
 {ad_slot()}
 <h2>Berapa besar BSU 2026?</h2>
@@ -447,6 +460,7 @@ def page_bsu_id():
 def page_cpns_id():
     body = f"""
 <p class="lead">Informasi CPNS 2026: formasi, jadwal pendaftaran, dan cara daftar di portal SSCASN.</p>
+{hero("monas.jpg", "Monumen Nasional (Monas), Jakarta", "Foto: Prayitno, Flickr (CC BY 2.0)", "top")}
 <p class="updated">Data: 1 Desember 2026. Jadwal dan formasi mengikuti pengumuman resmi instansi.</p>
 {ad_slot()}
 <h2>CPNS Kementerian Pertanian 2026</h2>
@@ -505,6 +519,7 @@ def page_cpns_id():
 def page_emas_dunia_id():
     body = f"""
 <p class="lead">Harga emas dunia (spot price XAU/USD) hari ini per troy ons dan per gram — dalam dollar AS dan rupiah.</p>
+{hero("emas-dunia.jpg", "Batangan emas UBS", "Foto: Kotivalo, Wikimedia Commons (CC BY-SA 3.0)")}
 <p class="updated">Data: 6 Desember 2026 (GoldPrice.com). Harga emas dunia bergerak setiap detik selama pasar buka.</p>
 {ad_slot()}
 <table class="data">
@@ -545,6 +560,7 @@ def page_emas_dunia_id():
 def page_bitcoin_id():
     body = f"""
 <p class="lead">Harga Bitcoin (BTC) dan Ethereum (ETH) hari ini dalam dollar AS dan rupiah.</p>
+{hero("bitcoin.jpg", "Koin fisik Bitcoin", "Foto: antanacoins, Flickr (CC BY-SA 2.0)")}
 <p class="updated">Data: 6 Desember 2026 (CoinGecko / CoinMarketCap; Binance via Finnhub). Harga kripto berubah setiap detik.</p>
 {ad_slot()}
 <table class="data">
@@ -608,6 +624,7 @@ function hitungKursDunia() {
 def page_kurs_dunia_id():
     body = f"""
 <p class="lead">Kurs mata uang utama dunia terhadap rupiah — kurs acuan Bank Indonesia, 1 Desember 2026.</p>
+{hero("kurs-dunia.jpg", "Uang kertas berbagai mata uang dunia", "Foto: Images_of_Money, Flickr (CC BY 2.0)")}
 <p class="updated">Data: 1 Desember 2026 (Bank Indonesia — kurs transaksi &amp; kurs acuan non-USD/IDR).</p>
 {ad_slot()}
 <table class="data">
@@ -680,6 +697,7 @@ def page_kurs_dunia_id():
 def page_minyak_dunia_id():
     body = f"""
 <p class="lead">Harga minyak mentah dunia (Brent) hari ini per barel — dalam dollar AS dan rupiah.</p>
+{hero("minyak-brent.jpg", "Pompa minyak (pumpjack) di ladang minyak", "Foto: Tony Webster, Flickr (CC BY 2.0)")}
 <p class="updated">Data: 6 Desember 2026 (Reuters; OilPriceAPI). Harga minyak berubah setiap hari perdagangan.</p>
 {ad_slot()}
 <table class="data">
@@ -821,6 +839,7 @@ def page_jadwal_sholat_id():
     mks = _sholat_rows("data/sholat-makassar-des2026.json", "tabel-makassar", "Des")
     body = f"""
 <p class="lead">Jadwal sholat Desember 2026 untuk 6 kota besar — Jakarta, Surabaya, Bandung, Medan, Makassar (WITA), dan Bandar Lampung: Subuh, Dzuhur, Ashar, Maghrib, dan Isya. Baris hari ini ditandai kuning secara otomatis.</p>
+{hero("masjid-istiqlal.jpg", "Masjid Istiqlal, Jakarta", "Foto: Prayudi Hartono, Flickr (CC BY 2.0)")}
 <p class="updated">Periode: 1–31 Desember 2026 (21 Jumadilakhir–22 Rajab 1448 H). Sumber: AlAdhan API, metode Kementerian Agama RI (Kemenag).</p>
 {ad_slot()}
 <h2>Jakarta (WIB)</h2>
@@ -903,6 +922,7 @@ def fmt_usd(x):
 def page_index_en():
     body = f"""
 <p class="lead">Daily practical information about Indonesia: gold price, fuel prices, USD to IDR exchange rate, and public &amp; school holidays — in English, for visitors, expats, and anyone planning a trip.</p>
+{hero("jakarta-skyline.jpg", "Jakarta skyline at dusk", "Foto: Yohanes Budiyanto, Wikimedia Commons (CC BY 2.0)")}
 <p class="updated">Last updated: 6 December 2026. Prices and schedules can change — always check official sources.</p>
 {ad_slot()}
 <h2>Today at a glance</h2>
@@ -939,6 +959,7 @@ def page_gold_en():
             f"<td class=\"num\">{fmt_usd(oz_lo)}–{fmt_usd(oz_hi)}</td></tr>")
     body = f"""
 <p class="lead">Gold price in Indonesia today — Pegadaian data, 5 December 2026.</p>
+{hero("emas-batangan.jpg", "Gold bars", "Foto: Andrzej Barabasz, Wikimedia Commons (CC BY-SA 4.0)")}
 <p class="updated">Data: 5 December 2026 (Pegadaian). Gold prices change every day.</p>
 {ad_slot()}
 <table class="data">
@@ -982,6 +1003,7 @@ def page_gold_en():
 def page_usd_en():
     body = f"""
 <p class="lead">US dollar to Indonesian rupiah exchange rate today.</p>
+{hero("dollar.jpg", "US dollar banknote", "Foto: Rawpixel (CC0)")}
 <p class="updated">Data: 6 December 2026. Exchange rates move every day.</p>
 {ad_slot()}
 <div class="converter">
@@ -1033,6 +1055,7 @@ def page_usd_en():
 def page_fuel_en():
     body = f"""
 <p class="lead">Fuel prices in Indonesia per litre — for tourists, expats, and drivers. Pertamina data, 1 December 2026.</p>
+{hero("spbu.jpg", "Petrol station", "Foto: Sean MacEntee, Flickr (CC BY 2.0)")}
 <p class="updated">Data: 1 December 2026 (Pertamina). Prices may change with government policy.</p>
 {ad_slot()}
 <table class="data">
@@ -1083,6 +1106,7 @@ def page_fuel_en():
 def page_holidays_en():
     body = f"""
 <p class="lead">Public holidays and school holidays in Indonesia 2026/2027 — for tourists, expats, and families planning a trip.</p>
+{hero("libur-sekolah.jpg", "School building", "Foto: matsuyuki, Flickr (CC BY-SA 2.0)")}
 <p class="updated">Data: 1 December 2026. Dates may vary by province and school.</p>
 {ad_slot()}
 <h2>School holidays — odd semester</h2>
@@ -1131,6 +1155,7 @@ def page_holidays_en():
 def page_world_gold_en():
     body = f"""
 <p class="lead">World gold price (spot XAU/USD) today per troy ounce and per gram — in US dollars and Indonesian rupiah.</p>
+{hero("emas-dunia.jpg", "UBS gold bars", "Foto: Kotivalo, Wikimedia Commons (CC BY-SA 3.0)")}
 <p class="updated">Data: 6 December 2026 (GoldPrice.com). The world gold price moves every second while markets are open.</p>
 {ad_slot()}
 <table class="data">
@@ -1171,6 +1196,7 @@ def page_world_gold_en():
 def page_bitcoin_en():
     body = f"""
 <p class="lead">Bitcoin (BTC) and Ethereum (ETH) price today in US dollars and Indonesian rupiah.</p>
+{hero("bitcoin.jpg", "Physical Bitcoin coins", "Foto: antanacoins, Flickr (CC BY-SA 2.0)")}
 <p class="updated">Data: 6 December 2026 (CoinGecko / CoinMarketCap; Binance via Finnhub). Crypto prices change every second.</p>
 {ad_slot()}
 <table class="data">
@@ -1234,6 +1260,7 @@ function hitungKursDuniaEn() {
 def page_world_rates_en():
     body = f"""
 <p class="lead">Major world currencies against the Indonesian rupiah — Bank Indonesia reference rates, 1 December 2026.</p>
+{hero("kurs-dunia.jpg", "Banknotes of various world currencies", "Foto: Images_of_Money, Flickr (CC BY 2.0)")}
 <p class="updated">Data: 1 December 2026 (Bank Indonesia — transaction rates &amp; non-USD/IDR reference rates).</p>
 {ad_slot()}
 <table class="data">
@@ -1306,6 +1333,7 @@ def page_world_rates_en():
 def page_brent_en():
     body = f"""
 <p class="lead">World crude oil price (Brent) today per barrel — in US dollars and Indonesian rupiah.</p>
+{hero("minyak-brent.jpg", "Oil pumpjack in an oil field", "Foto: Tony Webster, Flickr (CC BY 2.0)")}
 <p class="updated">Data: 6 December 2026 (Reuters; OilPriceAPI). Oil prices change every trading day.</p>
 {ad_slot()}
 <table class="data">
@@ -1349,6 +1377,7 @@ def page_prayer_times_en():
     mks = _sholat_rows("data/sholat-makassar-des2026.json", "tabel-makassar", "Dec")
     body = f"""
 <p class="lead">Indonesia prayer times for December 2026 in 6 major cities — Jakarta, Surabaya, Bandung, Medan, Makassar, and Bandar Lampung (WIB, except Makassar in WITA): Fajr, Dhuhr, Asr, Maghrib, and Isha. Today's row is highlighted in yellow automatically.</p>
+{hero("masjid-istiqlal.jpg", "Istiqlal Mosque, Jakarta", "Foto: Prayudi Hartono, Flickr (CC BY 2.0)")}
 <p class="updated">Period: 1–31 December 2026 (21 Jumada al-Akhirah – 22 Rajab 1448 AH). Source: AlAdhan API, using the method of the Indonesian Ministry of Religious Affairs (Kemenag).</p>
 {ad_slot()}
 <h2>Jakarta (WIB)</h2>
