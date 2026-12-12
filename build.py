@@ -6,6 +6,8 @@ Menghasilkan semua file .html dari template + konten di bawah ini.
 Semua angka berasal dari riset 1 Des 2026; jangan menambah angka tanpa sumber.
 """
 import os
+import re as _re
+import json as _json
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://info-harian.vercel.app"  # Alamat live setelah deploy 1 Des 2026
@@ -90,6 +92,42 @@ def nav_html(current, lang, counterpart=None):
     return "\n".join(out)
 
 
+def _strip_tags(t):
+    return _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", t)).strip()
+
+def _seo_head(lang, slug, title, desc, body):
+    """JSON-LD WebPage + BreadcrumbList + FAQPage (bila ada bagian FAQ), og:image dari hero."""
+    url = BASE + "/" + slug
+    graph = [
+        {"@type": "WebSite", "name": "Info Harian", "alternateName": "Daily Info Indonesia", "url": BASE + "/"},
+        {"@type": "WebPage", "name": title, "description": desc, "url": url,
+         "inLanguage": "id-ID" if lang == "id" else "en",
+         "isPartOf": {"@type": "WebSite", "url": BASE + "/"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Info Harian" if lang == "id" else "Daily Info Indonesia",
+             "item": BASE + ("/index.html" if lang == "id" else "/en/index.html")},
+            {"@type": "ListItem", "position": 2, "name": title, "item": url}]},
+    ]
+    faq = _re.search(r"<h2>(?:Pertanyaan yang sering ditanyakan|Frequently asked questions)</h2>(.*?)(?:<h2>|<div class=\"note\">|<div class=\"related\">|\{ad_slot|</main>|$)", body, _re.S)
+    if faq:
+        qa = _re.findall(r"<p><strong>(.*?)</strong>\s*(.*?)</p>", faq.group(1), _re.S)
+        if qa:
+            graph.append({"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": _strip_tags(q),
+                 "acceptedAnswer": {"@type": "Answer", "text": _strip_tags(a)}} for q, a in qa]})
+    ld = _json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    img = _re.search(r'<figure class="hero"><img src="([^"]+)" alt="([^"]*)"', body)
+    og_img = ""
+    if not img:
+        og_img = (f'<meta property="og:image" content="{REMOTE_IMG["jakarta-skyline.jpg"]}">\n'
+                  f'<meta name="twitter:image" content="{REMOTE_IMG["jakarta-skyline.jpg"]}">\n')
+    if img:
+        og_img = (f'<meta property="og:image" content="{img.group(1)}">\n'
+                  f'<meta property="og:image:alt" content="{img.group(2)}">\n'
+                  f'<meta name="twitter:image" content="{img.group(1)}">\n')
+    return ld, og_img
+
+
 def render(lang, slug, title, desc, h1, body, counterpart=None):
     """counterpart: slug halaman bahasa lain yang setara, atau None."""
     nav = nav_html(slug, lang, counterpart)
@@ -120,6 +158,7 @@ def render(lang, slug, title, desc, h1, body, counterpart=None):
                       f"<a href=\"/{contact}\">Contact</a> · "
                       f"<a href=\"/{privacy}\">Privacy Policy</a> · "
                       f"<a href=\"/index.html\">Versi Bahasa Indonesia</a>")
+    ld_json, og_img = _seo_head(lang, slug, title, desc, body)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -135,8 +174,11 @@ def render(lang, slug, title, desc, h1, body, counterpart=None):
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{BASE}/{slug}">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Info Harian","alternateName":"Daily Info Indonesia","url":"{BASE}/"}}</script>
+<meta property="og:locale" content="{"id_ID" if lang == "id" else "en_US"}">
+<meta property="og:site_name" content="{site}">
+{og_img}<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{ld_json}</script>
 <!-- ANALITIK PENGUNJUNG (Google Analytics 4, ID G-LFTZCWL0M7 — properti "Info Harian" dibuat 2 Des 2026 di akun mutsani.kahfi@gmail.com. Vercel Web Analytics TIDAK dipakai lagi: script-nya 404 di deployment drag-and-drop. Jangan hapus: tanpanya tidak ada data pengunjung.) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFTZCWL0M7"></script>
 <script>
@@ -218,7 +260,7 @@ def page_index_id():
 <div class="note"><strong>Catatan:</strong> angka harga harian di situs ini diperbarui 12 Desember 2026 dari sumber resmi dan dapat berubah. Harga emas dan kurs dollar bergerak setiap hari; jadwal libur sekolah dapat berbeda antar daerah — periksa pengumuman sekolah masing-masing.</div>
 """
     return render("id", "index.html",
-                 "Info Harian — Harga Emas, BBM, Kurs Dollar, Libur Sekolah & BSU Hari Ini",
+                 "Harga Emas, BBM & Kurs Dollar Hari Ini — Info Harian (Desember 2026)",
                  "Info praktis harian: harga emas Antam, harga BBM Pertamina, kurs dollar ke rupiah, jadwal libur sekolah, cara cek BSU 2026, dan info CPNS 2026.",
                  "Info praktis hari ini", body)
 
@@ -226,7 +268,7 @@ def page_index_id():
 def page_emas_id():
     body = f"""
 <p class="lead">Harga emas per gram di Indonesia — data Pegadaian per 11 Desember 2026.</p>
-{hero("emas-batangan.jpg", "Batangan emas", "Foto: Andrzej Barabasz, Wikimedia Commons (CC BY-SA 4.0)")}
+{hero("emas-batangan.jpg", "Batangan emas Antam untuk harga emas hari ini per gram", "Foto: Andrzej Barabasz, Wikimedia Commons (CC BY-SA 4.0)")}
 <p class="updated">Data: 11 Desember 2026 (Pegadaian). Harga emas berubah setiap hari.</p>
 {ad_slot()}
 <table class="data">
@@ -273,7 +315,7 @@ def page_emas_id():
 def page_bbm_id():
     body = f"""
 <p class="lead">Harga BBM per liter di Indonesia — data Pertamina per 1 Desember 2026.</p>
-{hero("spbu.jpg", "SPBU", "Foto: Sean MacEntee, Flickr (CC BY 2.0)")}
+{hero("spbu.jpg", "SPBU Pertamina tempat harga BBM hari ini per liter", "Foto: Sean MacEntee, Flickr (CC BY 2.0)")}
 <p class="updated">Data: 1 Desember 2026 (Pertamina). Harga dapat berubah mengikuti kebijakan pemerintah.</p>
 {ad_slot()}
 <table class="data">
@@ -313,7 +355,7 @@ def page_bbm_id():
 <a href="/index.html">Beranda</a></div>
 """
     return render("id", "harga-bbm.html",
-                 "Harga BBM Hari Ini — Pertalite, Pertamax, BP 92 per Liter (1 Des 2026)",
+                 "Harga BBM Hari Ini — Pertalite, Pertamax & Solar per Liter (Desember 2026)",
                  "Harga BBM hari ini per liter: Pertalite Rp 10.000, Pertamax Rp 15.950, BP 92 Rp 16.130 (Pertamina, 1 Desember 2026).",
                  "Harga BBM hari ini", body,
                  counterpart="en/fuel-prices.html")
@@ -387,7 +429,7 @@ def page_kurs_id():
 def page_libur_id():
     body = f"""
 <p class="lead">Jadwal libur sekolah semester ganjil dan libur Natal &amp; Tahun Baru 2026/2027.</p>
-{hero("libur-sekolah.jpg", "Gedung sekolah", "Foto: matsuyuki, Flickr (CC BY-SA 2.0)")}
+{hero("libur-sekolah.jpg", "Gedung sekolah saat libur sekolah semester ganjil", "Foto: matsuyuki, Flickr (CC BY-SA 2.0)")}
 <p class="updated">Data: 1 Desember 2026. Jadwal dapat berbeda antar daerah dan sekolah.</p>
 {ad_slot()}
 <h2>Libur sekolah semester ganjil</h2>
@@ -427,7 +469,7 @@ def page_libur_id():
 <a href="/index.html">Beranda</a></div>
 """
     return render("id", "libur-sekolah.html",
-                 "Libur Sekolah Semester Ganjil & Libur Natal 2026 — Jadwal Lengkap",
+                 "Libur Sekolah Desember 2026 — Libur Semester Ganjil, Natal & Tahun Baru",
                  "Jadwal libur sekolah semester ganjil mulai sekitar 9 Desember 2026, Natal 25 Desember libur nasional, cuti bersama 24 Desember, plus diskon transportasi Nataru.",
                  "Libur sekolah & libur Natal 2026", body,
                  counterpart="en/indonesia-holidays.html")
@@ -543,7 +585,7 @@ def page_cpns_id():
 def page_emas_dunia_id():
     body = f"""
 <p class="lead">Harga emas dunia (spot price XAU/USD) hari ini per troy ons dan per gram — dalam dollar AS dan rupiah.</p>
-{hero("emas-dunia.jpg", "Batangan emas UBS", "Foto: Kotivalo, Wikimedia Commons (CC BY-SA 3.0)")}
+{hero("emas-dunia.jpg", "Batangan emas UBS untuk harga emas dunia XAU USD", "Foto: Kotivalo, Wikimedia Commons (CC BY-SA 3.0)")}
 <p class="updated">Data: 12 Desember 2026 (GoldPrice.com). Harga emas dunia bergerak setiap detik selama pasar buka.</p>
 {ad_slot()}
 <table class="data">
@@ -584,7 +626,7 @@ def page_emas_dunia_id():
 def page_bitcoin_id():
     body = f"""
 <p class="lead">Harga Bitcoin (BTC) dan Ethereum (ETH) hari ini dalam dollar AS dan rupiah.</p>
-{hero("bitcoin.jpg", "Koin fisik Bitcoin", "Foto: antanacoins, Flickr (CC BY-SA 2.0)")}
+{hero("bitcoin.jpg", "Koin fisik Bitcoin untuk harga Bitcoin hari ini", "Foto: antanacoins, Flickr (CC BY-SA 2.0)")}
 <p class="updated">Data: 12 Desember 2026 (CoinGecko / CoinMarketCap; Binance via Finnhub). Harga kripto berubah setiap detik.</p>
 {ad_slot()}
 <table class="data">
@@ -712,7 +754,7 @@ def page_kurs_dunia_id():
 <a href="/index.html">Beranda</a></div>
 """
     return render("id", "kurs-mata-uang-dunia.html",
-                 "Kurs Mata Uang Dunia ke Rupiah Hari Ini — USD, EUR, GBP, JPY, SGD (BI, 1 Des 2026)",
+                 "Kurs Mata Uang Dunia Hari Ini — USD, EUR, GBP, JPY, SGD ke Rupiah (Des 2026)",
                  "Kurs mata uang dunia ke rupiah hari ini (Bank Indonesia, 1 Des 2026): USD Rp 18.392, EUR Rp 20.068, GBP Rp 24.042, JPY Rp 115, SGD Rp 14.260, AUD Rp 12.224, CNY Rp 2.764. Plus kalkulator.",
                  "Kurs mata uang dunia hari ini", body,
                  counterpart="en/world-currency-rates.html")
@@ -906,7 +948,7 @@ def page_jadwal_sholat_id():
 <a href="/index.html">Beranda</a></div>
 """
     return render("id", "jadwal-sholat.html",
-                 "Jadwal Sholat Desember 2026 — 6 Kota Besar",
+                 "Jadwal Sholat Hari Ini Desember 2026 — Jakarta, Surabaya, Bandung & 3 Kota",
                  "Jadwal sholat Desember 2026 di 6 kota besar (Jakarta, Surabaya, Bandung, Medan, Makassar, Bandar Lampung): Subuh, Dzuhur, Ashar, Maghrib, Isya. Metode Kemenag, 1–31 Desember 2026.",
                  "Jadwal sholat Desember 2026", body,
                  counterpart="en/prayer-times.html")
@@ -1121,7 +1163,7 @@ def page_fuel_en():
 <a href="/en/index.html">Home</a></div>
 """
     return render("en", "en/fuel-prices.html",
-                 "Fuel Prices in Indonesia Today — Pertalite, Pertamax per Litre (Dec 2026)",
+                 "Fuel Prices in Indonesia Today — Pertalite, Pertamax, Diesel per Litre (Dec 2026)",
                  "Fuel prices in Indonesia per litre: Pertalite Rp 10,000, Pertamax Rp 15,950, BP 92 Rp 16,130 (Pertamina, 1 December 2026).",
                  "Fuel prices in Indonesia", body,
                  counterpart="harga-bbm.html")
@@ -1348,7 +1390,7 @@ def page_world_rates_en():
 <a href="/en/index.html">Home</a></div>
 """
     return render("en", "en/world-currency-rates.html",
-                 "World Currency Rates to Rupiah Today — USD, EUR, GBP, JPY, SGD (BI, Dec 1, 2026)",
+                 "World Currency Rates Today — USD, EUR, GBP, JPY, SGD to Rupiah (Dec 2026)",
                  "World currency rates to rupiah today (Bank Indonesia, Dec 1, 2026): USD Rp 18,392, EUR Rp 20,068, GBP Rp 24,042, JPY Rp 115, SGD Rp 14,260, AUD Rp 12,224, CNY Rp 2,764. Plus converter.",
                  "World currency rates today", body,
                  counterpart="kurs-mata-uang-dunia.html")
@@ -1444,7 +1486,7 @@ def page_prayer_times_en():
 <a href="/en/index.html">Home</a></div>
 """
     return render("en", "en/prayer-times.html",
-                 "Indonesia Prayer Times December 2026 — 6 Major Cities",
+                 "Prayer Times in Indonesia Today — December 2026, Jakarta & 5 Major Cities",
                  "Indonesia prayer times December 2026 in 6 major cities (Jakarta, Surabaya, Bandung, Medan, Makassar, Bandar Lampung): Fajr, Dhuhr, Asr, Maghrib, Isha. Kemenag method, 1–31 December 2026.",
                  "Indonesia prayer times — December 2026", body,
                  counterpart="jadwal-sholat.html")
@@ -1545,8 +1587,13 @@ def main():
         slug = m.group(1).replace(BASE + "/", "")
         write(slug, html)
     # sitemap.xml
-    urls = "\n".join(
-        f"  <url><loc>{BASE}/{p}</loc></url>" for p in SITEMAP_PAGES)
+    def _sm(p):
+        daily = any(k in p for k in ("harga-", "kurs-", "jadwal", "price", "rates", "fuel", "prayer", "usd-to-idr", "brent"))
+        prio = "1.0" if p in ("index.html", "en/index.html") else ("0.9" if daily else "0.6")
+        freq = "daily" if daily or p in ("index.html", "en/index.html") else "weekly"
+        return (f"  <url><loc>{BASE}/{p}</loc><lastmod>2026-12-12</lastmod>"
+                f"<changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
+    urls = "\n".join(_sm(p) for p in SITEMAP_PAGES)
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                f"{urls}\n</urlset>\n")
