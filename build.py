@@ -160,7 +160,7 @@ def render(lang, slug, title, desc, h1, body, counterpart=None):
 <footer class="site"><div class="wrap">
 <div class="cols">{foot_links}</div>
 <p>{foot_note}</p>
-<p>&copy; 2026 {site}. Data per 11 Desember 2026 kecuali dinyatakan lain.</p>
+<p>&copy; 2026 {site}. Data per 12 Desember 2026 kecuali dinyatakan lain.</p>
 </div></footer>
 </body>
 </html>
@@ -183,21 +183,21 @@ def page_index_id():
     body = f"""
 <p class="lead">Info praktis yang dicari orang Indonesia setiap hari: harga emas, harga BBM, kurs dollar, jadwal libur sekolah, cara cek BSU, dan info CPNS 2026 — diringkas di satu tempat.</p>
 {hero("jakarta-skyline.jpg", "Langit kota Jakarta saat senja", "Foto: Yohanes Budiyanto, Wikimedia Commons (CC BY 2.0)")}
-<p class="updated">Terakhir diperbarui: 11 Desember 2026. Harga dan jadwal dapat berubah — periksa sumber resmi.</p>
+<p class="updated">Terakhir diperbarui: 12 Desember 2026. Harga dan jadwal dapat berubah — periksa sumber resmi.</p>
 {ad_slot()}
 <h2>Ringkasan hari ini</h2>
 <div class="cards">
-<a class="card" href="/harga-emas.html"><span class="label">Harga Emas · 11 Des 2026</span><span class="value">Antam Rp 2.568.000</span><span class="desc">per gram (Pegadaian, data 10 Des). UBS Rp 2.418.000, Galeri 24 Rp 2.395.000.</span></a>
+<a class="card" href="/harga-emas.html"><span class="label">Harga Emas · 12 Des 2026</span><span class="value">Antam Rp 2.523.000</span><span class="desc">per gram (Pegadaian, data 11 Des). UBS Rp 2.370.000, Galeri 24 Rp 2.348.000.</span></a>
 <a class="card" href="/harga-bbm.html"><span class="label">Harga BBM · 1 Des 2026</span><span class="value">Pertalite Rp 10.000</span><span class="desc">per liter. Pertamax Rp 15.950, BP 92 Rp 16.130.</span></a>
-<a class="card" href="/kurs-dollar.html"><span class="label">Kurs Dollar · 11 Des 2026</span><span class="value">Rp 18.381–18.389</span><span class="desc">per 1 dollar AS. Kurs berfluktuasi setiap hari.</span></a>
+<a class="card" href="/kurs-dollar.html"><span class="label">Kurs Dollar · 12 Des 2026</span><span class="value">Rp 18.407–18.423</span><span class="desc">per 1 dollar AS. Kurs berfluktuasi setiap hari.</span></a>
 <a class="card" href="/libur-sekolah.html"><span class="label">Libur Sekolah</span><span class="value">Mulai ± 9 Des 2026</span><span class="desc">Libur semester ganjil. Natal 25 Des, cuti bersama 24 Des.</span></a>
 <a class="card" href="/cek-bsu.html"><span class="label">BSU 2026</span><span class="value">Rp 900.000</span><span class="desc">Bantuan subsidi upah, cair Nov–Des 2026. Cek di portal resmi Kemnaker.</span></a>
 <a class="card" href="/cpns-2026.html"><span class="label">CPNS 2026</span><span class="value">2.364 formasi</span><span class="desc">Kementerian Pertanian. Pendaftaran mulai 27 Nov 2026 di SSCASN.</span></a>
-<a class="card" href="/harga-emas-dunia.html"><span class="label">Emas Dunia · 11 Des 2026</span><span class="value">US$ 3.667 / ons</span><span class="desc">Spot XAU/USD. Per gram US$ 117,90 ≈ Rp 2.168.000.</span></a>
-<a class="card" href="/harga-bitcoin.html"><span class="label">Bitcoin · 11 Des 2026</span><span class="value">≈ US$ 46.900</span><span class="desc">Sekitar Rp 862 juta. Ethereum ≈ US$ 1.449.</span></a>
+<a class="card" href="/harga-emas-dunia.html"><span class="label">Emas Dunia · 12 Des 2026</span><span class="value">US$ 3.729 / ons</span><span class="desc">Spot XAU/USD. Per gram US$ 119,89 ≈ Rp 2.209.000.</span></a>
+<a class="card" href="/harga-bitcoin.html"><span class="label">Bitcoin · 12 Des 2026</span><span class="value">≈ US$ 47.200</span><span class="desc">Sekitar Rp 870 juta. Ethereum ≈ US$ 1.453.</span></a>
 <a class="card" href="/kurs-mata-uang-dunia.html"><span class="label">Kurs Dunia · 1 Des 2026</span><span class="value">EUR Rp 20.068</span><span class="desc">Kurs acuan BI: GBP Rp 24.042, SGD Rp 14.260, JPY Rp 115.</span></a>
 <a class="card" href="/jadwal-sholat.html"><span class="label">Jadwal Sholat · Des 2026</span><span class="value">Subuh 04:04 WIB</span><span class="desc">6 kota besar, metode Kemenag. Baris hari ini ditandai otomatis.</span></a>
-<a class="card" href="/harga-minyak-dunia.html"><span class="label">Minyak Dunia · 11 Des 2026</span><span class="value">Brent US$ 90,18</span><span class="desc">Per barel, sekitar Rp 1,66 juta. Naik ~0,5% pada 10 Des.</span></a>
+<a class="card" href="/harga-minyak-dunia.html"><span class="label">Minyak Dunia · 12 Des 2026</span><span class="value">Brent US$ 84,77</span><span class="desc">Per barel, sekitar Rp 1,56 juta. Turun ~6,0% pada 11 Des.</span></a>
 </div>
 <h2>Libur Natal &amp; Tahun Baru 2026/2027</h2>
 <p>Pemerintah memberikan diskon transportasi untuk libur Natal dan Tahun Baru (Nataru) 2026/2027, termasuk tiket pesawat bebas PPN hingga 100%. Libur nasional Natal jatuh pada Jumat, 25 Desember 2026, dengan cuti bersama Kamis, 24 Desember 2026 — long weekend 24–27 Desember 2026. <a href="/libur-sekolah.html">Lihat jadwal libur lengkap →</a></p>
@@ -214,7 +214,7 @@ def page_index_id():
 <li><a href="/jadwal-sholat.html">Jadwal sholat Desember 2026 — 6 kota besar</a></li>
 <li><a href="/libur-sekolah.html">Jadwal libur sekolah semester ganjil 2026</a></li>
 </ul>
-<div class="note"><strong>Catatan:</strong> angka harga harian di situs ini diperbarui 11 Desember 2026 dari sumber resmi dan dapat berubah. Harga emas dan kurs dollar bergerak setiap hari; jadwal libur sekolah dapat berbeda antar daerah — periksa pengumuman sekolah masing-masing.</div>
+<div class="note"><strong>Catatan:</strong> angka harga harian di situs ini diperbarui 12 Desember 2026 dari sumber resmi dan dapat berubah. Harga emas dan kurs dollar bergerak setiap hari; jadwal libur sekolah dapat berbeda antar daerah — periksa pengumuman sekolah masing-masing.</div>
 """
     return render("id", "index.html",
                  "Info Harian — Harga Emas, BBM, Kurs Dollar, Libur Sekolah & BSU Hari Ini",
@@ -224,17 +224,17 @@ def page_index_id():
 
 def page_emas_id():
     body = f"""
-<p class="lead">Harga emas per gram di Indonesia — data Pegadaian per 10 Desember 2026.</p>
+<p class="lead">Harga emas per gram di Indonesia — data Pegadaian per 11 Desember 2026.</p>
 {hero("emas-batangan.jpg", "Batangan emas", "Foto: Andrzej Barabasz, Wikimedia Commons (CC BY-SA 4.0)")}
-<p class="updated">Data: 10 Desember 2026 (Pegadaian). Harga emas berubah setiap hari.</p>
+<p class="updated">Data: 11 Desember 2026 (Pegadaian). Harga emas berubah setiap hari.</p>
 {ad_slot()}
 <table class="data">
 <tr><th>Jenis emas</th><th>Harga per gram</th></tr>
-<tr><td>Antam</td><td class="num">Rp 2.568.000</td></tr>
-<tr><td>UBS</td><td class="num">Rp 2.418.000</td></tr>
-<tr><td>Galeri 24</td><td class="num">Rp 2.395.000</td></tr>
+<tr><td>Antam</td><td class="num">Rp 2.523.000</td></tr>
+<tr><td>UBS</td><td class="num">Rp 2.370.000</td></tr>
+<tr><td>Galeri 24</td><td class="num">Rp 2.348.000</td></tr>
 </table>
-<p>Harga di atas adalah harga jual per gram pada 10 Desember 2026 menurut Pegadaian. Harga buyback (jual kembali) umumnya berbeda — periksa langsung di Pegadaian atau toko emas resmi sebelum bertransaksi.</p>
+<p>Harga di atas adalah harga jual per gram pada 11 Desember 2026 menurut Pegadaian. Harga buyback (jual kembali) umumnya berbeda — periksa langsung di Pegadaian atau toko emas resmi sebelum bertransaksi.</p>
 <h2>Yang memengaruhi harga emas</h2>
 <p>Harga emas dunia bergerak mengikuti harga emas internasional, nilai tukar rupiah terhadap dollar AS, dan kondisi ekonomi global. Karena itu harga emas dalam rupiah dapat naik atau turun setiap hari meskipun harga emas dunia relatif stabil.</p>
 <h2>Cara membaca harga emas</h2>
@@ -263,8 +263,8 @@ def page_emas_id():
 <a href="/index.html">Beranda</a></div>
 """
     return render("id", "harga-emas.html",
-                 "Harga Emas Hari Ini — Antam, UBS, Galeri 24 per Gram (11 Des 2026)",
-                 "Harga emas hari ini per gram: Antam Rp 2.568.000, UBS Rp 2.418.000, Galeri 24 Rp 2.395.000 (Pegadaian, 10 Desember 2026).",
+                 "Harga Emas Hari Ini — Antam, UBS, Galeri 24 per Gram (12 Des 2026)",
+                 "Harga emas hari ini per gram: Antam Rp 2.523.000, UBS Rp 2.370.000, Galeri 24 Rp 2.348.000 (Pegadaian, 11 Desember 2026).",
                  "Harga emas hari ini", body,
                  counterpart="en/gold-price.html")
 
@@ -335,19 +335,19 @@ def page_kurs_id():
     body = f"""
 <p class="lead">Nilai tukar rupiah terhadap dollar Amerika Serikat hari ini.</p>
 {hero("dollar.jpg", "Uang kertas dollar AS", "Foto: Rawpixel (CC0)")}
-<p class="updated">Data: 11 Desember 2026. Kurs berfluktuasi setiap hari.</p>
+<p class="updated">Data: 12 Desember 2026. Kurs berfluktuasi setiap hari.</p>
 {ad_slot()}
 <div class="converter">
-<p><strong>Kurs dollar hari ini: sekitar Rp 18.381 – Rp 18.389 per 1 dollar AS.</strong></p>
+<p><strong>Kurs dollar hari ini: sekitar Rp 18.407 – Rp 18.423 per 1 dollar AS.</strong></p>
 <label for="usd">Jumlah (USD)</label>
 <input id="usd" type="number" value="100" min="0" oninput="hitungKurs()">
 <label for="rate">Kurs acuan (Rp per USD) — dapat diubah</label>
-<input id="rate" type="number" value="18387" min="0" oninput="hitungKurs()">
+<input id="rate" type="number" value="18423" min="0" oninput="hitungKurs()">
 <p class="result" id="hasil">Rp 1.840.000</p>
-<p style="font-size:14px;color:#6b7280;">Kalkulator ini memakai angka acuan 11 Desember 2026 dan bukan kurs real-time. Untuk transaksi, gunakan kurs bank atau money changer.</p>
+<p style="font-size:14px;color:#6b7280;">Kalkulator ini memakai angka acuan 12 Desember 2026 dan bukan kurs real-time. Untuk transaksi, gunakan kurs bank atau money changer.</p>
 </div>
 {CONVERTER_JS}
-<p>Rupiah terhadap dollar AS bergerak di kisaran Rp 18.381–18.389 menjelang perdagangan 11 Desember 2026, dengan kurs referensi JISDOR Bank Indonesia terakhir Rp 18.387 per USD (10 Desember 2026). Kurs dapat berubah setiap hari mengikuti kondisi pasar dan kebijakan Bank Indonesia.</p>
+<p>Rupiah terhadap dollar AS bergerak di kisaran Rp 18.407–18.423 menjelang perdagangan 12 Desember 2026, dengan kurs referensi JISDOR Bank Indonesia terakhir Rp 18.423 per USD (11 Desember 2026). Kurs dapat berubah setiap hari mengikuti kondisi pasar dan kebijakan Bank Indonesia.</p>
 <h2>Periksa kurs resmi</h2>
 <p>Untuk kurs acuan resmi, periksa situs Bank Indonesia. Bank dan money changer memakai kurs jual dan kurs beli yang berbeda dengan kurs tengah.</p>
 <h2>Kurs tengah, kurs jual, dan kurs beli</h2>
@@ -369,7 +369,7 @@ def page_kurs_id():
 <p><strong>Kapan kurs diperbarui?</strong> Kurs acuan Bank Indonesia diterbitkan setiap hari kerja. Di akhir pekan dan hari libur, kurs yang berlaku adalah kurs hari kerja terakhir.</p>
 <p><strong>Apakah kalkulator di halaman ini kurs real-time?</strong> Bukan. Kalkulator ini memakai angka acuan tanggal yang tercantum di halaman dan hanya untuk perkiraan. Untuk transaksi, gunakan kurs bank atau money changer Anda.</p>
 {ad_slot(box=True)}
-<div class="note"><strong>Catatan:</strong> angka di halaman ini adalah kisaran 11 Desember 2026, bukan kurs real-time. Periksa sumber resmi sebelum bertransaksi.</div>
+<div class="note"><strong>Catatan:</strong> angka di halaman ini adalah kisaran 12 Desember 2026, bukan kurs real-time. Periksa sumber resmi sebelum bertransaksi.</div>
 <div class="related"><strong>Lihat juga:</strong>
 <a href="/kurs-mata-uang-dunia.html">Kurs mata uang dunia ke rupiah</a>
 <a href="/harga-emas.html">Harga emas hari ini</a>
@@ -378,7 +378,7 @@ def page_kurs_id():
 """
     return render("id", "kurs-dollar.html",
                  "Kurs Dollar Hari Ini — Rupiah ke USD + Kalkulator (Des 2026)",
-                 "Kurs dollar hari ini: sekitar Rp 18.381–18.389 per USD (11 Desember 2026). Kalkulator USD ke rupiah dan penjelasan kurs.",
+                 "Kurs dollar hari ini: sekitar Rp 18.407–18.423 per USD (12 Desember 2026). Kalkulator USD ke rupiah dan penjelasan kurs.",
                  "Kurs dollar hari ini", body,
                  counterpart="en/usd-to-idr.html")
 
@@ -543,18 +543,18 @@ def page_emas_dunia_id():
     body = f"""
 <p class="lead">Harga emas dunia (spot price XAU/USD) hari ini per troy ons dan per gram — dalam dollar AS dan rupiah.</p>
 {hero("emas-dunia.jpg", "Batangan emas UBS", "Foto: Kotivalo, Wikimedia Commons (CC BY-SA 3.0)")}
-<p class="updated">Data: 11 Desember 2026 (GoldPrice.com). Harga emas dunia bergerak setiap detik selama pasar buka.</p>
+<p class="updated">Data: 12 Desember 2026 (GoldPrice.com). Harga emas dunia bergerak setiap detik selama pasar buka.</p>
 {ad_slot()}
 <table class="data">
 <tr><th>Satuan</th><th>Harga dunia (USD)</th><th>Setara rupiah*</th></tr>
-<tr><td>1 troy ons (31,1035 gram)</td><td class="num">US$ 3.667</td><td class="num">sekitar Rp 67,4 juta</td></tr>
-<tr><td>1 gram</td><td class="num">US$ 117,90</td><td class="num">sekitar Rp 2.168.000</td></tr>
-<tr><td>1 kilogram</td><td class="num">US$ 117.897</td><td class="num">sekitar Rp 2,17 miliar</td></tr>
+<tr><td>1 troy ons (31,1035 gram)</td><td class="num">US$ 3.729</td><td class="num">sekitar Rp 68,7 juta</td></tr>
+<tr><td>1 gram</td><td class="num">US$ 119,89</td><td class="num">sekitar Rp 2.209.000</td></tr>
+<tr><td>1 kilogram</td><td class="num">US$ 119.890</td><td class="num">sekitar Rp 2,21 miliar</td></tr>
 </table>
-<p>* Setara rupiah dihitung dari harga dollar di atas dengan kurs tengah Bank Indonesia (Rp 18.387 per USD, JISDOR 10 Desember 2026). Angka rupiah adalah perkiraan — harga jual emas di Indonesia berbeda karena ada premi, ongkos cetak, dan pajak.</p>
-<p>Pada Jumat pagi 11 Desember 2026 harga emas dunia berada di sekitar US$ 3.667 per troy ons, turun dari sekitar US$ 3.827 pada Kamis pagi 10 Desember 2026 (GoldPrice.com).</p>
+<p>* Setara rupiah dihitung dari harga dollar di atas dengan kurs tengah Bank Indonesia (Rp 18.423 per USD, JISDOR 11 Desember 2026). Angka rupiah adalah perkiraan — harga jual emas di Indonesia berbeda karena ada premi, ongkos cetak, dan pajak.</p>
+<p>Pada Sabtu pagi 12 Desember 2026 harga emas dunia berada di sekitar US$ 3.729 per troy ons, naik dari sekitar US$ 3.667 pada Jumat pagi 11 Desember 2026 (GoldPrice.com).</p>
 <h2>Bedanya dengan harga emas Antam?</h2>
-<p>Harga emas dunia adalah harga spot internasional untuk emas batangan murni. Harga <a href="/harga-emas.html">emas Antam di Indonesia</a> (Rp 2.568.000 per gram, 10 Desember 2026) lebih tinggi dari setara rupiah harga dunia karena sudah termasuk premi produsen, ongkos cetak, distribusi, dan pajak. Karena itu harga emas Antam tidak sama persis dengan harga dunia yang dikonversi ke rupiah.</p>
+<p>Harga emas dunia adalah harga spot internasional untuk emas batangan murni. Harga <a href="/harga-emas.html">emas Antam di Indonesia</a> (Rp 2.523.000 per gram, 11 Desember 2026) lebih tinggi dari setara rupiah harga dunia karena sudah termasuk premi produsen, ongkos cetak, distribusi, dan pajak. Karena itu harga emas Antam tidak sama persis dengan harga dunia yang dikonversi ke rupiah.</p>
 <h2>Apa itu troy ons?</h2>
 <p>Harga emas dunia dinyatakan per <strong>troy ons</strong>, satuan standar dalam perdagangan emas internasional. Satu troy ons sama dengan 31,1035 gram — berbeda dengan ons biasa yang dipakai untuk menimbang barang sehari-hari (28,35 gram). Karena itu, saat mengonversi harga emas dunia ke harga per gram, harus dipakai angka 31,1035, bukan 28,35. Tabel di atas sudah menghitung konversinya untuk Anda.</p>
 <h2>Apa yang menggerakkan harga emas dunia</h2>
@@ -566,7 +566,7 @@ def page_emas_dunia_id():
 <p><strong>Bisakah membeli emas dunia secara langsung?</strong> Emas dunia diperdagangkan antar lembaga keuangan dalam jumlah besar. Perorangan umumnya membeli emas melalui produk investasi yang tersedia di pasar modal atau perbankan, sesuai ketentuan yang berlaku — atau membeli emas batangan fisik seperti Antam yang harganya mengikuti harga dunia.</p>
 <p><strong>Apakah harga emas dunia sama di semua negara?</strong> Harga acuannya sama, tetapi harga jual di tiap negara berbeda karena kurs mata uang, pajak, dan biaya distribusi masing-masing.</p>
 {ad_slot(box=True)}
-<div class="note"><strong>Catatan:</strong> harga emas dunia berubah terus selama pasar buka. Angka di halaman ini adalah acuan 11 Desember 2026 — periksa sumber resmi (GoldPrice.com atau LBMA) untuk harga terbaru sebelum bertransaksi.</div>
+<div class="note"><strong>Catatan:</strong> harga emas dunia berubah terus selama pasar buka. Angka di halaman ini adalah acuan 12 Desember 2026 — periksa sumber resmi (GoldPrice.com atau LBMA) untuk harga terbaru sebelum bertransaksi.</div>
 <div class="related"><strong>Lihat juga:</strong>
 <a href="/harga-emas.html">Harga emas Antam hari ini</a>
 <a href="/harga-bitcoin.html">Harga Bitcoin hari ini</a>
@@ -574,8 +574,8 @@ def page_emas_dunia_id():
 <a href="/index.html">Beranda</a></div>
 """
     return render("id", "harga-emas-dunia.html",
-                 "Harga Emas Dunia Hari Ini — XAU/USD per Troy Ons & Gram (11 Des 2026)",
-                 "Harga emas dunia hari ini: US$ 3.667 per troy ons, US$ 117,90 per gram (sekitar Rp 2.168.000/gram). Spot price XAU/USD, GoldPrice.com, 11 Desember 2026.",
+                 "Harga Emas Dunia Hari Ini — XAU/USD per Troy Ons & Gram (12 Des 2026)",
+                 "Harga emas dunia hari ini: US$ 3.729 per troy ons, US$ 119,89 per gram (sekitar Rp 2.209.000/gram). Spot price XAU/USD, GoldPrice.com, 12 Desember 2026.",
                  "Harga emas dunia hari ini", body,
                  counterpart="en/world-gold-price.html")
 
@@ -584,15 +584,15 @@ def page_bitcoin_id():
     body = f"""
 <p class="lead">Harga Bitcoin (BTC) dan Ethereum (ETH) hari ini dalam dollar AS dan rupiah.</p>
 {hero("bitcoin.jpg", "Koin fisik Bitcoin", "Foto: antanacoins, Flickr (CC BY-SA 2.0)")}
-<p class="updated">Data: 11 Desember 2026 (CoinGecko / CoinMarketCap; Binance via Finnhub). Harga kripto berubah setiap detik.</p>
+<p class="updated">Data: 12 Desember 2026 (CoinGecko / CoinMarketCap; Binance via Finnhub). Harga kripto berubah setiap detik.</p>
 {ad_slot()}
 <table class="data">
 <tr><th>Kripto</th><th>Harga (USD)</th><th>Setara rupiah*</th><th>Sebulan terakhir</th></tr>
-<tr><td>Bitcoin (BTC)</td><td class="num">sekitar US$ 46.900</td><td class="num">sekitar Rp 862 juta</td><td class="num">turun ~35%</td></tr>
-<tr><td>Ethereum (ETH)</td><td class="num">sekitar US$ 1.449</td><td class="num">sekitar Rp 26,6 juta</td><td class="num">turun ~32%</td></tr>
+<tr><td>Bitcoin (BTC)</td><td class="num">sekitar US$ 47.200</td><td class="num">sekitar Rp 870 juta</td><td class="num">turun ~35%</td></tr>
+<tr><td>Ethereum (ETH)</td><td class="num">sekitar US$ 1.453</td><td class="num">sekitar Rp 26,8 juta</td><td class="num">turun ~28%</td></tr>
 </table>
-<p>* Setara rupiah dihitung dengan kurs tengah Bank Indonesia (Rp 18.387 per USD, JISDOR 10 Desember 2026). Bitcoin bergerak di kisaran US$ 46.861–50.230 sepanjang 10 Desember 2026 (Binance via Finnhub); Ethereum sekitar US$ 1.449.</p>
-<p>Bitcoin diperdagangkan sekitar US$ 46.900 pada Kamis pagi 11 Desember 2026 (Binance via Finnhub). Ethereum berada di sekitar US$ 1.449, masih melemah sekitar 32% dalam sebulan terakhir.</p>
+<p>* Setara rupiah dihitung dengan kurs tengah Bank Indonesia (Rp 18.423 per USD, JISDOR 11 Desember 2026). Bitcoin bergerak di kisaran US$ 46.212–47.441 sepanjang 11 Desember 2026 (Binance via Finnhub); Ethereum sekitar US$ 1.453.</p>
+<p>Bitcoin diperdagangkan sekitar US$ 47.200 pada Sabtu pagi 12 Desember 2026 (Binance via Finnhub). Ethereum berada di sekitar US$ 1.453, masih melemah sekitar 28% dalam sebulan terakhir.</p>
 <h2>Yang perlu diketahui sebelum membeli kripto</h2>
 <ul class="tight">
 <li>Harga kripto sangat fluktuatif — bisa naik atau turun ribuan dollar dalam sehari.</li>
@@ -617,15 +617,15 @@ def page_bitcoin_id():
 <p><strong>Apakah halaman ini saran investasi?</strong> Bukan. Halaman ini hanya menampilkan harga pasar. Keputusan membeli atau menjual adalah tanggung jawab Anda sepenuhnya.</p>
 <p><strong>Kenapa harga Bitcoin bisa jatuh belasan persen dalam sehari?</strong> Karena pasar kripto sangat sensitif terhadap berita dan likuidasi posisi ber-leverage. Penurunan tajam seperti yang terjadi pada 3 Desember 2026 adalah hal yang pernah terjadi berkali-kali dalam sejarah Bitcoin.</p>
 {ad_slot(box=True)}
-<div class="note"><strong>Catatan:</strong> harga di halaman ini adalah acuan 11 Desember 2026, bukan harga real-time. Periksa harga terbaru di CoinGecko atau CoinMarketCap sebelum bertransaksi.</div>
+<div class="note"><strong>Catatan:</strong> harga di halaman ini adalah acuan 12 Desember 2026, bukan harga real-time. Periksa harga terbaru di CoinGecko atau CoinMarketCap sebelum bertransaksi.</div>
 <div class="related"><strong>Lihat juga:</strong>
 <a href="/harga-emas-dunia.html">Harga emas dunia hari ini</a>
 <a href="/kurs-dollar.html">Kurs dollar hari ini</a>
 <a href="/index.html">Beranda</a></div>
 """
     return render("id", "harga-bitcoin.html",
-                 "Harga Bitcoin Hari Ini — BTC & ETH dalam USD dan Rupiah (11 Des 2026)",
-                 "Harga Bitcoin hari ini: sekitar US$ 46.900 (Rp 862 juta), Ethereum sekitar US$ 1.449 (Rp 26,6 juta). CoinGecko / CoinMarketCap, 11 Desember 2026.",
+                 "Harga Bitcoin Hari Ini — BTC & ETH dalam USD dan Rupiah (12 Des 2026)",
+                 "Harga Bitcoin hari ini: sekitar US$ 47.200 (Rp 870 juta), Ethereum sekitar US$ 1.453 (Rp 26,8 juta). CoinGecko / CoinMarketCap, 12 Desember 2026.",
                  "Harga Bitcoin hari ini", body,
                  counterpart="en/bitcoin-price.html")
 
@@ -721,14 +721,14 @@ def page_minyak_dunia_id():
     body = f"""
 <p class="lead">Harga minyak mentah dunia (Brent) hari ini per barel — dalam dollar AS dan rupiah.</p>
 {hero("minyak-brent.jpg", "Pompa minyak (pumpjack) di ladang minyak", "Foto: Tony Webster, Flickr (CC BY 2.0)")}
-<p class="updated">Data: 11 Desember 2026 (Reuters; OilPriceAPI). Harga minyak berubah setiap hari perdagangan.</p>
+<p class="updated">Data: 12 Desember 2026 (Reuters; OilPriceAPI). Harga minyak berubah setiap hari perdagangan.</p>
 {ad_slot()}
 <table class="data">
 <tr><th>Minyak mentah</th><th>Harga per barel</th><th>Setara rupiah*</th></tr>
-<tr><td>Brent (ICE, patokan dunia)</td><td class="num">US$ 90,18</td><td class="num">sekitar Rp 1,66 juta</td></tr>
+<tr><td>Brent (ICE, patokan dunia)</td><td class="num">US$ 84,77</td><td class="num">sekitar Rp 1,56 juta</td></tr>
 </table>
-<p>* Setara rupiah dihitung dengan kurs tengah Bank Indonesia (Rp 18.387 per USD, JISDOR 10 Desember 2026). Satu barel minyak = 159 liter, jadi harga di atas setara sekitar Rp 10.430 per liter minyak mentah.</p>
-<p>Minyak Brent naik sekitar 0,5% pada 10 Desember 2026 menjadi US$ 90,18 per barel, karena kekhawatiran serangan terhadap kapal tanker di Timur Tengah mengalahkan tekanan prospek kelebihan pasokan (Reuters, 10 Desember 2026).</p>
+<p>* Setara rupiah dihitung dengan kurs tengah Bank Indonesia (Rp 18.423 per USD, JISDOR 11 Desember 2026). Satu barel minyak = 159 liter, jadi harga di atas setara sekitar Rp 9.820 per liter minyak mentah.</p>
+<p>Minyak Brent turun sekitar 6,0% pada 11 Desember 2026 menjadi US$ 84,77 per barel, terendah sejak Agustus, karena harapan meredanya perang Iran mengurangi premi risiko harga minyak (Reuters, 11 Desember 2026).</p>
 <h2>Kenapa harga minyak dunia penting untuk Indonesia?</h2>
 <p>Harga minyak mentah dunia adalah salah satu penentu <a href="/harga-bbm.html">harga BBM di Indonesia</a>. Saat harga Brent naik dan rupiah melemah, biaya impor BBM ikut naik — dan sebaliknya. Brent adalah patokan harga untuk sekitar dua pertiga minyak mentah yang diperdagangkan di dunia.</p>
 <h2>Brent vs WTI: dua patokan minyak dunia</h2>
@@ -743,15 +743,15 @@ def page_minyak_dunia_id():
 <p><strong>Apakah harga minyak dunia memengaruhi harga BBM bersubsidi?</strong> Secara tidak langsung, ya. Bila harga minyak dunia naik tinggi, biaya impor BBM naik dan beban subsidi pemerintah ikut membesar — itulah sebabnya harga minyak dunia selalu diawasi pemerintah.</p>
 <p><strong>Apa itu OPEC+?</strong> OPEC+ adalah kelompok negara pengekspor minyak (OPEC) ditambah beberapa negara produsen besar di luar OPEC. Kelompok ini berkoordinasi menentukan jumlah produksi minyak dunia — bila produksinya dibatasi, harga cenderung naik; bila produksi ditambah, harga cenderung turun. Karena itu setiap keputusan OPEC+ selalu diikuti pasar minyak dunia.</p>
 {ad_slot(box=True)}
-<div class="note"><strong>Catatan:</strong> harga di halaman ini adalah acuan 11 Desember 2026, bukan harga real-time. Periksa sumber resmi (OilPriceAPI atau Reuters) untuk harga terbaru.</div>
+<div class="note"><strong>Catatan:</strong> harga di halaman ini adalah acuan 12 Desember 2026, bukan harga real-time. Periksa sumber resmi (OilPriceAPI atau Reuters) untuk harga terbaru.</div>
 <div class="related"><strong>Lihat juga:</strong>
 <a href="/harga-bbm.html">Harga BBM hari ini</a>
 <a href="/kurs-dollar.html">Kurs dollar hari ini</a>
 <a href="/index.html">Beranda</a></div>
 """
     return render("id", "harga-minyak-dunia.html",
-                 "Harga Minyak Dunia Hari Ini — Brent per Barel dalam USD & Rupiah (11 Des 2026)",
-                 "Harga minyak dunia hari ini: Brent US$ 90,18 per barel (sekitar Rp 1,66 juta). OilPriceAPI & Reuters, 11 Desember 2026.",
+                 "Harga Minyak Dunia Hari Ini — Brent per Barel dalam USD & Rupiah (12 Des 2026)",
+                 "Harga minyak dunia hari ini: Brent US$ 84,77 per barel (sekitar Rp 1,56 juta). OilPriceAPI & Reuters, 12 Desember 2026.",
                  "Harga minyak dunia hari ini", body,
                  counterpart="en/brent-oil-price.html")
 
@@ -926,7 +926,7 @@ PAGES_ID = [
 # =====================================================================
 
 GRAMS_PER_TROY_OZ = 31.1035
-RATE_LO, RATE_HI = 18381, 18389  # Rp per USD, 11 Des 2026
+RATE_LO, RATE_HI = 18407, 18423  # Rp per USD, 12 Des 2026
 
 
 def usd_range(idr_per_gram):
@@ -946,24 +946,24 @@ def page_index_en():
     body = f"""
 <p class="lead">Daily practical information about Indonesia: gold price, fuel prices, USD to IDR exchange rate, and public &amp; school holidays — in English, for visitors, expats, and anyone planning a trip.</p>
 {hero("jakarta-skyline.jpg", "Jakarta skyline at dusk", "Foto: Yohanes Budiyanto, Wikimedia Commons (CC BY 2.0)")}
-<p class="updated">Last updated: 11 December 2026. Prices and schedules can change — always check official sources.</p>
+<p class="updated">Last updated: 12 December 2026. Prices and schedules can change — always check official sources.</p>
 {ad_slot()}
 <h2>Today at a glance</h2>
 <div class="cards">
-<a class="card" href="/en/gold-price.html"><span class="label">Gold Price · 11 Dec 2026</span><span class="value">Antam Rp 2,568,000</span><span class="desc">per gram (Pegadaian, 10 Dec data). About US$139.65–139.71 per gram.</span></a>
-<a class="card" href="/en/usd-to-idr.html"><span class="label">Exchange Rate · 11 Dec 2026</span><span class="value">Rp 18,381–18,389</span><span class="desc">per 1 US dollar. The rate moves every day.</span></a>
+<a class="card" href="/en/gold-price.html"><span class="label">Gold Price · 12 Dec 2026</span><span class="value">Antam Rp 2,523,000</span><span class="desc">per gram (Pegadaian, 11 Dec data). About US$136.95–137.07 per gram.</span></a>
+<a class="card" href="/en/usd-to-idr.html"><span class="label">Exchange Rate · 12 Dec 2026</span><span class="value">Rp 18,407–18,423</span><span class="desc">per 1 US dollar. The rate moves every day.</span></a>
 <a class="card" href="/en/fuel-prices.html"><span class="label">Fuel Prices · 1 Dec 2026</span><span class="value">Pertalite Rp 10,000</span><span class="desc">per litre. Pertamax Rp 15,950, BP 92 Rp 16,130.</span></a>
 <a class="card" href="/en/indonesia-holidays.html"><span class="label">Holidays</span><span class="value">Christmas 25 Dec 2026</span><span class="desc">Public holiday. School holidays start around 9 Dec 2026.</span></a>
-<a class="card" href="/en/world-gold-price.html"><span class="label">World Gold · 11 Dec 2026</span><span class="value">$3,667 / oz</span><span class="desc">Spot XAU/USD. Per gram $117.90, about Rp 2,168,000.</span></a>
-<a class="card" href="/en/bitcoin-price.html"><span class="label">Bitcoin · 11 Dec 2026</span><span class="value">about $46,900</span><span class="desc">About Rp 862 million. Ethereum about $1,449.</span></a>
+<a class="card" href="/en/world-gold-price.html"><span class="label">World Gold · 12 Dec 2026</span><span class="value">$3,729 / oz</span><span class="desc">Spot XAU/USD. Per gram $119.89, about Rp 2,209,000.</span></a>
+<a class="card" href="/en/bitcoin-price.html"><span class="label">Bitcoin · 12 Dec 2026</span><span class="value">about $47,200</span><span class="desc">About Rp 870 million. Ethereum about $1,453.</span></a>
 <a class="card" href="/en/world-currency-rates.html"><span class="label">World Rates · 1 Dec 2026</span><span class="value">EUR Rp 20,068</span><span class="desc">Bank Indonesia rates: GBP Rp 24,042, SGD Rp 14,260, JPY Rp 115.</span></a>
 <a class="card" href="/en/prayer-times.html"><span class="label">Prayer Times · Dec 2026</span><span class="value">Fajr 04:04 WIB</span><span class="desc">6 major cities, Kemenag method. Today's row is highlighted.</span></a>
-<a class="card" href="/en/brent-oil-price.html"><span class="label">Brent Oil · 11 Dec 2026</span><span class="value">$90.18 / barrel</span><span class="desc">About Rp 1.66 million per barrel. Up ~0.5% on 10 Dec.</span></a>
+<a class="card" href="/en/brent-oil-price.html"><span class="label">Brent Oil · 12 Dec 2026</span><span class="value">$84.77 / barrel</span><span class="desc">About Rp 1.56 million per barrel. Down ~6.0% on 11 Dec.</span></a>
 </div>
 <h2>Christmas &amp; New Year travel 2026/2027</h2>
 <p>The Indonesian government is offering transport discounts for the Christmas and New Year holidays (Nataru) 2026/2027, including airline tickets free of VAT up to 100%. Christmas Day (25 December 2026) is a public holiday, with a collective leave day on Thursday, 24 December 2026 — a long weekend from 24 to 27 December 2026. <a href="/en/indonesia-holidays.html">See the full holiday list →</a></p>
 {ad_slot(box=True)}
-<div class="note"><strong>Note:</strong> daily price figures on this site were updated 11 December 2026 from official sources and may change. Gold prices and exchange rates move daily; school holiday dates vary by province — check local announcements.</div>
+<div class="note"><strong>Note:</strong> daily price figures on this site were updated 12 December 2026 from official sources and may change. Gold prices and exchange rates move daily; school holiday dates vary by province — check local announcements.</div>
 <p>Looking for more topics in Indonesian? Visit the <a href="/index.html">Bahasa Indonesia version</a> (daily prices, BSU aid, CPNS 2026).</p>
 """
     return render("en", "en/index.html",
@@ -974,23 +974,23 @@ def page_index_en():
 
 def page_gold_en():
     rows = []
-    for name, idr in [("Antam", 2568000), ("UBS", 2418000), ("Galeri 24", 2395000)]:
+    for name, idr in [("Antam", 2523000), ("UBS", 2370000), ("Galeri 24", 2348000)]:
         g_lo, g_hi, oz_lo, oz_hi = usd_range(idr)
         rows.append(
             f"<tr><td>{name}</td><td class=\"num\">Rp {idr:,}</td>"
             f"<td class=\"num\">{fmt_usd(g_lo)}–{fmt_usd(g_hi)}</td>"
             f"<td class=\"num\">{fmt_usd(oz_lo)}–{fmt_usd(oz_hi)}</td></tr>")
     body = f"""
-<p class="lead">Gold price in Indonesia today — Pegadaian data, 10 December 2026.</p>
+<p class="lead">Gold price in Indonesia today — Pegadaian data, 11 December 2026.</p>
 {hero("emas-batangan.jpg", "Gold bars", "Foto: Andrzej Barabasz, Wikimedia Commons (CC BY-SA 4.0)")}
-<p class="updated">Data: 10 December 2026 (Pegadaian). Gold prices change every day.</p>
+<p class="updated">Data: 11 December 2026 (Pegadaian). Gold prices change every day.</p>
 {ad_slot()}
 <table class="data">
 <tr><th>Gold</th><th>IDR / gram</th><th>USD / gram*</th><th>USD / troy oz*</th></tr>
 {''.join(rows)}
 </table>
-<p>* US dollar figures are converted from the rupiah price above using the 11 December 2026 exchange rate of Rp 18,381–18,389 per USD and 1 troy ounce = 31.1035 grams. They are approximate — the rupiah price is the authoritative figure.</p>
-<p>The prices above are selling prices per gram on 10 December 2026 according to Pegadaian. Buyback prices (selling your gold back) are usually different — check directly with Pegadaian or an official gold shop before buying or selling.</p>
+<p>* US dollar figures are converted from the rupiah price above using the 12 December 2026 exchange rate of Rp 18,407–18,423 per USD and 1 troy ounce = 31.1035 grams. They are approximate — the rupiah price is the authoritative figure.</p>
+<p>The prices above are selling prices per gram on 11 December 2026 according to Pegadaian. Buyback prices (selling your gold back) are usually different — check directly with Pegadaian or an official gold shop before buying or selling.</p>
 <h2>What moves the gold price</h2>
 <p>The gold price follows the international gold price, the rupiah–US dollar exchange rate, and global economic conditions. That is why the price in rupiah can rise or fall daily even when the world gold price is relatively stable.</p>
 <h2>How to read the gold price</h2>
@@ -1018,7 +1018,7 @@ def page_gold_en():
 """
     return render("en", "en/gold-price.html",
                  "Gold Price Today in Indonesia — Antam per Gram & per Troy Ounce (USD)",
-                 "Gold price today in Indonesia: Antam Rp 2,568,000 per gram (about US$139.65–139.71/g, US$4,344–4,345 per troy oz), UBS and Galeri 24 included. Pegadaian, 10 Dec 2026.",
+                 "Gold price today in Indonesia: Antam Rp 2,523,000 per gram (about US$136.95–137.07/g, US$4,260–4,263 per troy oz), UBS and Galeri 24 included. Pegadaian, 11 Dec 2026.",
                  "Gold price today in Indonesia", body,
                  counterpart="harga-emas.html")
 
@@ -1027,19 +1027,19 @@ def page_usd_en():
     body = f"""
 <p class="lead">US dollar to Indonesian rupiah exchange rate today.</p>
 {hero("dollar.jpg", "US dollar banknote", "Foto: Rawpixel (CC0)")}
-<p class="updated">Data: 11 December 2026. Exchange rates move every day.</p>
+<p class="updated">Data: 12 December 2026. Exchange rates move every day.</p>
 {ad_slot()}
 <div class="converter">
-<p><strong>USD to IDR today: around Rp 18,381 – Rp 18,389 per 1 US dollar.</strong></p>
+<p><strong>USD to IDR today: around Rp 18,407 – Rp 18,423 per 1 US dollar.</strong></p>
 <label for="usd">Amount (USD)</label>
 <input id="usd" type="number" value="100" min="0" oninput="hitungKurs()">
 <label for="rate">Reference rate (Rp per USD) — you can change it</label>
-<input id="rate" type="number" value="18387" min="0" oninput="hitungKurs()">
+<input id="rate" type="number" value="18423" min="0" oninput="hitungKurs()">
 <p class="result" id="hasil">Rp 1,840,000</p>
-<p style="font-size:14px;color:#6b7280;">This calculator uses the 11 December 2026 reference figure and is not a live rate. For transactions, use your bank or money changer rate.</p>
+<p style="font-size:14px;color:#6b7280;">This calculator uses the 12 December 2026 reference figure and is not a live rate. For transactions, use your bank or money changer rate.</p>
 </div>
 {CONVERTER_JS}
-<p>The rupiah traded around Rp 18,381–18,389 per US dollar heading into 11 December 2026, with the latest Bank Indonesia JISDOR reference rate at Rp 18,387 per USD (10 December 2026). The rate changes daily with market conditions and Bank Indonesia policy.</p>
+<p>The rupiah traded around Rp 18,407–18,423 per US dollar heading into 12 December 2026, with the latest Bank Indonesia JISDOR reference rate at Rp 18,423 per USD (11 December 2026). The rate changes daily with market conditions and Bank Indonesia policy.</p>
 <h2>Check the official rate</h2>
 <p>For the official reference rate, check Bank Indonesia. Banks and money changers use separate buying and selling rates that differ from the mid rate.</p>
 <h2>Mid rate, buying rate, and selling rate</h2>
@@ -1061,7 +1061,7 @@ def page_usd_en():
 <p><strong>When is the rate updated?</strong> Bank Indonesia's reference rate is published every working day. On weekends and public holidays, the last working day's rate applies.</p>
 <p><strong>Is the calculator on this page a live rate?</strong> No. It uses the reference figure dated on this page and is only an estimate. For transactions, use your bank or money changer rate.</p>
 {ad_slot(box=True)}
-<div class="note"><strong>Note:</strong> the figures on this page are the 11 December 2026 range, not a live rate. Check official sources before any transaction.</div>
+<div class="note"><strong>Note:</strong> the figures on this page are the 12 December 2026 range, not a live rate. Check official sources before any transaction.</div>
 <div class="related"><strong>See also:</strong>
 <a href="/en/world-currency-rates.html">World currency rates to rupiah</a>
 <a href="/en/gold-price.html">Gold price today in Indonesia</a>
@@ -1070,7 +1070,7 @@ def page_usd_en():
 """
     return render("en", "en/usd-to-idr.html",
                  "USD to IDR Exchange Rate Today — US Dollar to Rupiah + Converter",
-                 "USD to IDR today: around Rp 18,381–18,389 per US dollar (11 December 2026). Converter and explanation of the exchange rate.",
+                 "USD to IDR today: around Rp 18,407–18,423 per US dollar (12 December 2026). Converter and explanation of the exchange rate.",
                  "USD to IDR exchange rate today", body,
                  counterpart="kurs-dollar.html")
 
@@ -1179,18 +1179,18 @@ def page_world_gold_en():
     body = f"""
 <p class="lead">World gold price (spot XAU/USD) today per troy ounce and per gram — in US dollars and Indonesian rupiah.</p>
 {hero("emas-dunia.jpg", "UBS gold bars", "Foto: Kotivalo, Wikimedia Commons (CC BY-SA 3.0)")}
-<p class="updated">Data: 11 December 2026 (GoldPrice.com). The world gold price moves every second while markets are open.</p>
+<p class="updated">Data: 12 December 2026 (GoldPrice.com). The world gold price moves every second while markets are open.</p>
 {ad_slot()}
 <table class="data">
 <tr><th>Unit</th><th>World price (USD)</th><th>In rupiah*</th></tr>
-<tr><td>1 troy ounce (31.1035 g)</td><td class="num">$3,667</td><td class="num">about Rp 67.4 million</td></tr>
-<tr><td>1 gram</td><td class="num">$117.90</td><td class="num">about Rp 2,168,000</td></tr>
-<tr><td>1 kilogram</td><td class="num">$117,897</td><td class="num">about Rp 2.17 billion</td></tr>
+<tr><td>1 troy ounce (31.1035 g)</td><td class="num">$3,729</td><td class="num">about Rp 68.7 million</td></tr>
+<tr><td>1 gram</td><td class="num">$119.89</td><td class="num">about Rp 2,209,000</td></tr>
+<tr><td>1 kilogram</td><td class="num">$119,890</td><td class="num">about Rp 2.21 billion</td></tr>
 </table>
-<p>* Rupiah equivalents use the Bank Indonesia mid rate (Rp 18,387 per USD, JISDOR 10 December 2026). They are estimates — retail gold prices in Indonesia are higher because of premiums, minting costs, and taxes.</p>
-<p>On Friday morning, 11 December 2026, the world gold price was around $3,667 per troy ounce, down from around $3,827 on Thursday morning, 10 December 2026 (GoldPrice.com).</p>
+<p>* Rupiah equivalents use the Bank Indonesia mid rate (Rp 18,423 per USD, JISDOR 11 December 2026). They are estimates — retail gold prices in Indonesia are higher because of premiums, minting costs, and taxes.</p>
+<p>On Saturday morning, 12 December 2026, the world gold price was around $3,729 per troy ounce, up from around $3,667 on Friday morning, 11 December 2026 (GoldPrice.com).</p>
 <h2>How does this compare with gold in Indonesia?</h2>
-<p>The world price is the international spot price for pure gold bullion. <a href="/en/gold-price.html">Antam gold in Indonesia</a> (Rp 2,568,000 per gram, 10 December 2026) costs more than the rupiah equivalent of the world price because it already includes producer premiums, minting, distribution, and taxes.</p>
+<p>The world price is the international spot price for pure gold bullion. <a href="/en/gold-price.html">Antam gold in Indonesia</a> (Rp 2,523,000 per gram, 11 December 2026) costs more than the rupiah equivalent of the world price because it already includes producer premiums, minting, distribution, and taxes.</p>
 <h2>What is a troy ounce?</h2>
 <p>The world gold price is quoted per <strong>troy ounce</strong>, the standard unit in international gold trading. One troy ounce equals 31.1035 grams — different from the ordinary ounce used for everyday goods (28.35 grams). So when converting the world gold price to a price per gram, the figure 31.1035 must be used, not 28.35. The table above already does the conversion for you.</p>
 <h2>What moves the world gold price</h2>
@@ -1202,7 +1202,7 @@ def page_world_gold_en():
 <p><strong>Can I buy world gold directly?</strong> World gold is traded between financial institutions in large amounts. Individuals generally buy gold through investment products available in capital markets or banks, according to the rules that apply — or buy physical gold bars such as Antam, whose price follows the world price.</p>
 <p><strong>Is the world gold price the same in every country?</strong> The benchmark price is the same, but retail prices in each country differ because of exchange rates, taxes, and distribution costs.</p>
 {ad_slot(box=True)}
-<div class="note"><strong>Note:</strong> the world gold price changes constantly while markets are open. The figures on this page are the 11 December 2026 reference — check official sources (GoldPrice.com or LBMA) for the latest price before buying or selling.</div>
+<div class="note"><strong>Note:</strong> the world gold price changes constantly while markets are open. The figures on this page are the 12 December 2026 reference — check official sources (GoldPrice.com or LBMA) for the latest price before buying or selling.</div>
 <div class="related"><strong>See also:</strong>
 <a href="/en/gold-price.html">Gold price today in Indonesia</a>
 <a href="/en/bitcoin-price.html">Bitcoin price today</a>
@@ -1210,8 +1210,8 @@ def page_world_gold_en():
 <a href="/en/index.html">Home</a></div>
 """
     return render("en", "en/world-gold-price.html",
-                 "World Gold Price Today — XAU/USD per Troy Ounce & Gram (Dec 11, 2026)",
-                 "World gold price today: $3,667 per troy ounce, $117.90 per gram (about Rp 2,168,000/g). Spot XAU/USD, GoldPrice.com, 11 December 2026.",
+                 "World Gold Price Today — XAU/USD per Troy Ounce & Gram (Dec 12, 2026)",
+                 "World gold price today: $3,729 per troy ounce, $119.89 per gram (about Rp 2,209,000/g). Spot XAU/USD, GoldPrice.com, 12 December 2026.",
                  "World gold price today", body,
                  counterpart="harga-emas-dunia.html")
 
@@ -1220,15 +1220,15 @@ def page_bitcoin_en():
     body = f"""
 <p class="lead">Bitcoin (BTC) and Ethereum (ETH) price today in US dollars and Indonesian rupiah.</p>
 {hero("bitcoin.jpg", "Physical Bitcoin coins", "Foto: antanacoins, Flickr (CC BY-SA 2.0)")}
-<p class="updated">Data: 11 December 2026 (CoinGecko / CoinMarketCap; Binance via Finnhub). Crypto prices change every second.</p>
+<p class="updated">Data: 12 December 2026 (CoinGecko / CoinMarketCap; Binance via Finnhub). Crypto prices change every second.</p>
 {ad_slot()}
 <table class="data">
 <tr><th>Crypto</th><th>Price (USD)</th><th>In rupiah*</th><th>Last 30 days</th></tr>
-<tr><td>Bitcoin (BTC)</td><td class="num">about $46,900</td><td class="num">about Rp 862 million</td><td class="num">down ~35%</td></tr>
-<tr><td>Ethereum (ETH)</td><td class="num">about $1,449</td><td class="num">about Rp 26.6 million</td><td class="num">down ~32%</td></tr>
+<tr><td>Bitcoin (BTC)</td><td class="num">about $47,200</td><td class="num">about Rp 870 million</td><td class="num">down ~35%</td></tr>
+<tr><td>Ethereum (ETH)</td><td class="num">about $1,453</td><td class="num">about Rp 26.8 million</td><td class="num">down ~28%</td></tr>
 </table>
-<p>* Rupiah equivalents use the Bank Indonesia mid rate (Rp 18,387 per USD, JISDOR 10 December 2026). Bitcoin traded in a range of $46,861–$50,230 during 10 December 2026 (Binance via Finnhub); Ethereum around $1,449.</p>
-<p>Bitcoin traded around $46,900 on Thursday morning, 11 December 2026 (Binance via Finnhub). Ethereum was around $1,449, still down about 32% over the past month.</p>
+<p>* Rupiah equivalents use the Bank Indonesia mid rate (Rp 18,423 per USD, JISDOR 11 December 2026). Bitcoin traded in a range of $46,212–$47,441 during 11 December 2026 (Binance via Finnhub); Ethereum around $1,453.</p>
+<p>Bitcoin traded around $47,200 on Saturday morning, 12 December 2026 (Binance via Finnhub). Ethereum was around $1,453, still down about 28% over the past month.</p>
 <h2>Before buying crypto</h2>
 <ul class="tight">
 <li>Crypto prices are extremely volatile — they can move thousands of dollars in a single day.</li>
@@ -1253,15 +1253,15 @@ def page_bitcoin_en():
 <p><strong>Is this page investment advice?</strong> No. This page only shows market prices. The decision to buy or sell is entirely your responsibility.</p>
 <p><strong>Why can the Bitcoin price fall by double digits in a day?</strong> Because the crypto market is very sensitive to news and leveraged liquidations. Sharp drops like the one on 3 December 2026 have happened many times in Bitcoin's history.</p>
 {ad_slot(box=True)}
-<div class="note"><strong>Note:</strong> prices on this page are the 11 December 2026 reference, not live prices. Check CoinGecko or CoinMarketCap for the latest price before trading.</div>
+<div class="note"><strong>Note:</strong> prices on this page are the 12 December 2026 reference, not live prices. Check CoinGecko or CoinMarketCap for the latest price before trading.</div>
 <div class="related"><strong>See also:</strong>
 <a href="/en/world-gold-price.html">World gold price today</a>
 <a href="/en/usd-to-idr.html">USD to IDR today</a>
 <a href="/en/index.html">Home</a></div>
 """
     return render("en", "en/bitcoin-price.html",
-                 "Bitcoin Price Today — BTC & ETH in USD and Rupiah (Dec 11, 2026)",
-                 "Bitcoin price today: about $46,900 (Rp 862 million), Ethereum about $1,449 (Rp 26.6 million). CoinGecko / CoinMarketCap, 11 December 2026.",
+                 "Bitcoin Price Today — BTC & ETH in USD and Rupiah (Dec 12, 2026)",
+                 "Bitcoin price today: about $47,200 (Rp 870 million), Ethereum about $1,453 (Rp 26.8 million). CoinGecko / CoinMarketCap, 12 December 2026.",
                  "Bitcoin price today", body,
                  counterpart="harga-bitcoin.html")
 
@@ -1357,14 +1357,14 @@ def page_brent_en():
     body = f"""
 <p class="lead">World crude oil price (Brent) today per barrel — in US dollars and Indonesian rupiah.</p>
 {hero("minyak-brent.jpg", "Oil pumpjack in an oil field", "Foto: Tony Webster, Flickr (CC BY 2.0)")}
-<p class="updated">Data: 11 December 2026 (Reuters; OilPriceAPI). Oil prices change every trading day.</p>
+<p class="updated">Data: 12 December 2026 (Reuters; OilPriceAPI). Oil prices change every trading day.</p>
 {ad_slot()}
 <table class="data">
 <tr><th>Crude oil</th><th>Price per barrel</th><th>In rupiah*</th></tr>
-<tr><td>Brent (ICE, world benchmark)</td><td class="num">$90.18</td><td class="num">about Rp 1.66 million</td></tr>
+<tr><td>Brent (ICE, world benchmark)</td><td class="num">$84.77</td><td class="num">about Rp 1.56 million</td></tr>
 </table>
-<p>* Rupiah equivalent uses the Bank Indonesia mid rate (Rp 18,387 per USD, JISDOR 10 December 2026). One barrel of oil = 159 litres, so the price above is about Rp 10,430 per litre of crude oil.</p>
-<p>Brent rose about 0.5% on 10 December 2026 to $90.18 a barrel, as worries about attacks on tankers in the Middle East offset downward pressure from greater supplies (Reuters, 10 December 2026).</p>
+<p>* Rupiah equivalent uses the Bank Indonesia mid rate (Rp 18,423 per USD, JISDOR 11 December 2026). One barrel of oil = 159 litres, so the price above is about Rp 9,820 per litre of crude oil.</p>
+<p>Brent fell about 6.0% on 11 December 2026 to $84.77 a barrel, its lowest since August, as hopes of easing the Iran war cut the risk premium in oil prices (Reuters, 11 December 2026).</p>
 <h2>Why the world oil price matters for Indonesia</h2>
 <p>The world crude oil price is one of the main drivers of <a href="/en/fuel-prices.html">fuel prices in Indonesia</a>. When Brent rises and the rupiah weakens, fuel import costs go up — and vice versa. Brent is the benchmark for about two-thirds of the world's internationally traded crude oil.</p>
 <h2>Brent vs WTI: the two world oil benchmarks</h2>
@@ -1378,15 +1378,15 @@ def page_brent_en():
 <p><strong>Why do oil prices rise and fall every day?</strong> Because oil is traded on futures markets that open every trading day. News about inventories, production, or geopolitical tension is reflected in the price on the same day.</p>
 <p><strong>Does the world oil price affect subsidised fuel prices?</strong> Indirectly, yes. When the world oil price rises sharply, fuel import costs rise and the government's subsidy burden grows — which is why the world oil price is always watched by the government.</p>
 {ad_slot(box=True)}
-<div class="note"><strong>Note:</strong> the price on this page is the 11 December 2026 reference, not a live price. Check official sources (OilPriceAPI or Reuters) for the latest price.</div>
+<div class="note"><strong>Note:</strong> the price on this page is the 12 December 2026 reference, not a live price. Check official sources (OilPriceAPI or Reuters) for the latest price.</div>
 <div class="related"><strong>See also:</strong>
 <a href="/en/fuel-prices.html">Fuel prices in Indonesia</a>
 <a href="/en/usd-to-idr.html">USD to IDR today</a>
 <a href="/en/index.html">Home</a></div>
 """
     return render("en", "en/brent-oil-price.html",
-                 "World Oil Price Today — Brent per Barrel in USD & Rupiah (Dec 11, 2026)",
-                 "World oil price today: Brent $90.18 per barrel (about Rp 1.66 million). OilPriceAPI & Reuters, 11 December 2026.",
+                 "World Oil Price Today — Brent per Barrel in USD & Rupiah (Dec 12, 2026)",
+                 "World oil price today: Brent $84.77 per barrel (about Rp 1.56 million). OilPriceAPI & Reuters, 12 December 2026.",
                  "World oil price today", body,
                  counterpart="harga-minyak-dunia.html")
 
