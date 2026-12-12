@@ -68,6 +68,10 @@ REMOTE_IMG = {
     "masjid-istiqlal.jpg": "https://live.staticflickr.com/6034/6217081311_bbd544b0e4_b.jpg",
     "pekerja.jpg": "https://live.staticflickr.com/5043/5279325617_09c46cd325_b.jpg",
     "monas.jpg": "https://live.staticflickr.com/8515/8523747760_2d95fa2bb1_b.jpg",
+    # Foto pemain bola tidak terkenal, lisensi Pexels (bebas dipakai, atribusi di caption)
+    "bola-tendang.jpg": "https://images.pexels.com/photos/9367715/pexels-photo-9367715.jpeg?auto=compress&w=1260&h=750&dpr=1",
+    "bola-kiper.jpg": "https://images.pexels.com/photos/31543263/pexels-photo-31543263/free-photo-of-soccer-goalkeeper-in-action-during-match.jpeg?auto=compress&w=1260&h=750&dpr=1",
+    "bola-selebrasi.jpg": "https://images.pexels.com/photos/32110393/pexels-photo-32110393/free-photo-of-excited-soccer-players-celebrating-a-goal.jpeg?auto=compress&w=1260&h=750&dpr=1",
 }
 
 
@@ -1014,7 +1018,7 @@ def _bola_karakter(jenis):
 def page_jadwal_bola_id():
     body = f"""
 <p class="lead">Jadwal bola hari ini, Sabtu 12 Desember 2026, sampai Minggu 13 Desember 2026 dini hari WIB: BRI Super League (Liga Indonesia), Premier League Inggris, LaLiga Spanyol, Serie A Italia, Bundesliga Jerman, dan Ligue 1 Prancis — lengkap dengan jam kick-off WIB dan siaran TV resmi.</p>
-{_bola_karakter("penendang")}
+{hero("bola-tendang.jpg", "Pemain bola menendang bola di lapangan hijau untuk jadwal bola hari ini", "Foto: Omar Ramadan, Pexels (lisensi Pexels)")}
 <p class="updated">Terakhir diperbarui: 12 Desember 2026. Semua jam dalam WIB. Jadwal dan siaran dapat berubah — periksa pengumuman resmi liga dan stasiun TV.</p>
 {ad_slot()}
 <h2>BRI Super League (Liga Indonesia) — Sabtu, 12 Desember 2026</h2>
@@ -1023,7 +1027,7 @@ def page_jadwal_bola_id():
 <tr><td class="num">15.30</td><td>Madura United vs Isenmulang Kalteng</td><td>Periksa panduan TV resmi</td></tr>
 <tr><td class="num">19.00</td><td>Persija Jakarta vs Bali United</td><td>Indosiar, Vidio</td></tr>
 </table>
-{_bola_karakter("kiper")}
+{hero("bola-kiper.jpg", "Kiper menangkap bola dalam pertandingan jadwal bola hari ini", "Foto: Franco Monsalvo, Pexels (lisensi Pexels)")}
 <h2>Premier League Inggris — Sabtu malam s.d. Minggu dini hari</h2>
 <table class="data">
 <tr><th>Jam (WIB)</th><th>Pertandingan</th><th>Siaran TV / Streaming</th></tr>
@@ -1071,7 +1075,7 @@ def page_jadwal_bola_id():
 <li><strong>Liga Eropa lainnya:</strong> LaLiga, Serie A, Bundesliga, dan Ligue 1 disiarkan pemegang hak siar resmi masing-masing liga di Indonesia melalui TV berbayar dan aplikasi streaming resmi mereka.</li>
 <li>Gunakan hanya siaran TV dan layanan streaming resmi pemegang hak siar. Situs streaming ilegal berisiko malware, iklan berbahaya, dan melanggar hak cipta.</li>
 </ul>
-{_bola_karakter("selebrasi")}
+{hero("bola-selebrasi.jpg", "Pemain bola merayakan gol pada jadwal bola hari ini", "Foto: Franco Monsalvo, Pexels (lisensi Pexels)")}
 <h2>Pertanyaan yang sering ditanyakan</h2>
 <p><strong>Persija vs Bali United jam berapa?</strong> Persija Jakarta vs Bali United kick-off pukul 19.00 WIB pada Sabtu, 12 Desember 2026, disiarkan Indosiar dan streaming resmi di Vidio.</p>
 <p><strong>Man City vs Chelsea jam berapa?</strong> Manchester City vs Chelsea kick-off pukul 00.30 WIB pada Minggu, 13 Desember 2026 dini hari, disiarkan SCTV dan streaming resmi di Vidio.</p>
