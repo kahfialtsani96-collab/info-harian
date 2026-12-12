@@ -147,6 +147,7 @@ def render(lang, slug, title, desc, h1, body, counterpart=None):
 </script>
 <!-- IKLAN ADSENSE (kode situs AdSense, publisher ca-pub-1509742746435785 — dipasang 4 Des 2026 atas perintah Bos setelah akun AdSense diaktifkan kembali. Jangan hapus: tanpanya AdSense tidak bisa memverifikasi situs.) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1509742746435785" crossorigin="anonymous"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
