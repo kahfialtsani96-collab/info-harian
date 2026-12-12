@@ -25,6 +25,7 @@ NAV_ID = [
     ("kurs-mata-uang-dunia.html", "Kurs Dunia"),
     ("libur-sekolah.html", "Libur Sekolah"),
     ("jadwal-sholat.html", "Jadwal Sholat"),
+    ("jadwal-bola.html", "Jadwal Bola"),
     ("cek-bsu.html", "Cek BSU"),
     ("cpns-2026.html", "CPNS 2026"),
 ]
@@ -241,6 +242,7 @@ def page_index_id():
 <a class="card" href="/kurs-mata-uang-dunia.html"><span class="label">Kurs Dunia · 1 Des 2026</span><span class="value">EUR Rp 20.068</span><span class="desc">Kurs acuan BI: GBP Rp 24.042, SGD Rp 14.260, JPY Rp 115.</span></a>
 <a class="card" href="/jadwal-sholat.html"><span class="label">Jadwal Sholat · Des 2026</span><span class="value">Subuh 04:04 WIB</span><span class="desc">6 kota besar, metode Kemenag. Baris hari ini ditandai otomatis.</span></a>
 <a class="card" href="/harga-minyak-dunia.html"><span class="label">Minyak Dunia · 12 Des 2026</span><span class="value">Brent US$ 84,77</span><span class="desc">Per barel, sekitar Rp 1,56 juta. Turun ~6,0% pada 11 Des.</span></a>
+<a class="card" href="/jadwal-bola.html"><span class="label">Jadwal Bola · 12 Des 2026</span><span class="value">Persija vs Bali United 19.00</span><span class="desc">BRI Super League malam ini, plus Premier League Man City vs Chelsea 00.30 WIB.</span></a>
 </div>
 <h2>Libur Natal &amp; Tahun Baru 2026/2027</h2>
 <p>Pemerintah memberikan diskon transportasi untuk libur Natal dan Tahun Baru (Nataru) 2026/2027, termasuk tiket pesawat bebas PPN hingga 100%. Libur nasional Natal jatuh pada Jumat, 25 Desember 2026, dengan cuti bersama Kamis, 24 Desember 2026 — long weekend 24–27 Desember 2026. <a href="/libur-sekolah.html">Lihat jadwal libur lengkap →</a></p>
@@ -255,6 +257,7 @@ def page_index_id():
 <li><a href="/kurs-mata-uang-dunia.html">Kurs mata uang dunia ke rupiah (EUR, GBP, JPY, SGD)</a></li>
 <li><a href="/kurs-dollar.html">Kurs dollar ke rupiah hari ini + kalkulator</a></li>
 <li><a href="/jadwal-sholat.html">Jadwal sholat Desember 2026 — 6 kota besar</a></li>
+<li><a href="/jadwal-bola.html">Jadwal bola hari ini: Liga Indonesia &amp; Premier League</a></li>
 <li><a href="/libur-sekolah.html">Jadwal libur sekolah semester ganjil 2026</a></li>
 </ul>
 <div class="note"><strong>Catatan:</strong> angka harga harian di situs ini diperbarui 12 Desember 2026 dari sumber resmi dan dapat berubah. Harga emas dan kurs dollar bergerak setiap hari; jadwal libur sekolah dapat berbeda antar daerah — periksa pengumuman sekolah masing-masing.</div>
@@ -954,11 +957,144 @@ def page_jadwal_sholat_id():
                  counterpart="en/prayer-times.html")
 
 
+def _bola_karakter(jenis):
+    """Ilustrasi SVG karakter pemain bola generik buatan sendiri (tanpa foto
+    pemain asli / logo klub), warna neon menyatu tema futuristik situs."""
+    if jenis == "penendang":
+        label = "Ilustrasi karakter pemain bola generik menendang bola"
+        isi = """
+<defs><linearGradient id="bk1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+<circle cx="150" cy="42" r="17" fill="#fbbf24"/>
+<path d="M150 60 L138 112 L112 150" fill="none" stroke="url(#bk1)" stroke-width="17" stroke-linecap="round"/>
+<path d="M138 112 L188 128 L232 112" fill="none" stroke="#2563eb" stroke-width="15" stroke-linecap="round"/>
+<path d="M146 74 L104 96" fill="none" stroke="#06b6d4" stroke-width="12" stroke-linecap="round"/>
+<path d="M146 74 L190 58" fill="none" stroke="#7c3aed" stroke-width="12" stroke-linecap="round"/>
+<path d="M128 66 L166 62 L160 104 L132 108 Z" fill="url(#bk1)" opacity="0.9"/>
+<circle cx="262" cy="104" r="24" fill="#f8fafc" stroke="#0b1530" stroke-width="3"/>
+<path d="M262 88 l10 8 -4 12 h-12 l-4 -12 Z" fill="#0b1530"/>
+<path d="M20 168 H300" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+<path d="M236 84 q22 -14 44 -8 M232 126 q24 8 46 0" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>"""
+    elif jenis == "kiper":
+        label = "Ilustrasi karakter kiper generik melompat menangkap bola"
+        isi = """
+<defs><linearGradient id="bk2" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+<path d="M28 24 V168 M28 24 H292" fill="none" stroke="#e5e7eb" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+<circle cx="196" cy="58" r="16" fill="#fbbf24"/>
+<path d="M184 70 L140 104 L104 142" fill="none" stroke="url(#bk2)" stroke-width="16" stroke-linecap="round"/>
+<path d="M140 104 L168 148" fill="none" stroke="#ec4899" stroke-width="14" stroke-linecap="round"/>
+<path d="M188 66 L232 44" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>
+<path d="M184 76 L226 78" fill="none" stroke="#ec4899" stroke-width="12" stroke-linecap="round"/>
+<circle cx="254" cy="38" r="21" fill="#f8fafc" stroke="#0b1530" stroke-width="3"/>
+<path d="M254 24 l9 7 -3 11 h-12 l-3 -11 Z" fill="#0b1530"/>
+<path d="M20 168 H300" stroke="#ec4899" stroke-width="3" stroke-linecap="round" opacity="0.6"/>"""
+    else:  # selebrasi
+        label = "Ilustrasi karakter pemain bola generik selebrasi mengangkat tangan"
+        isi = """
+<defs><linearGradient id="bk3" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+<circle cx="160" cy="52" r="17" fill="#fbbf24"/>
+<path d="M160 70 V118" fill="none" stroke="url(#bk3)" stroke-width="17" stroke-linecap="round"/>
+<path d="M160 118 L132 162 M160 118 L190 162" fill="none" stroke="#06b6d4" stroke-width="14" stroke-linecap="round"/>
+<path d="M160 80 L116 40 M160 80 L204 40" fill="none" stroke="#22c55e" stroke-width="12" stroke-linecap="round"/>
+<circle cx="112" cy="36" r="8" fill="#fbbf24"/><circle cx="208" cy="36" r="8" fill="#fbbf24"/>
+<circle cx="238" cy="146" r="20" fill="#f8fafc" stroke="#0b1530" stroke-width="3"/>
+<path d="M238 133 l8 6 -3 10 h-10 l-3 -10 Z" fill="#0b1530"/>
+<path d="M66 34 l4 10 10 1 -8 7 2 10 -8 -5 -8 5 2 -10 -8 -7 10 -1 Z" fill="#f59e0b"/>
+<path d="M252 52 l3 8 8 1 -6 5 2 8 -7 -4 -7 4 2 -8 -6 -5 8 -1 Z" fill="#f59e0b"/>
+<path d="M20 168 H300" stroke="#22c55e" stroke-width="3" stroke-linecap="round" opacity="0.6"/>"""
+    return ('<figure class="hero" style="text-align:center">'
+            f'<svg viewBox="0 0 320 180" width="100%" height="auto" role="img" '
+            f'aria-label="{label}" style="max-width:520px;display:block;margin:0 auto">'
+            f'<title>{label}</title>{isi}</svg>'
+            '<figcaption>Ilustrasi karakter pemain bola generik — Info Harian.</figcaption></figure>')
+
+
+def page_jadwal_bola_id():
+    body = f"""
+<p class="lead">Jadwal bola hari ini, Sabtu 12 Desember 2026, sampai Minggu 13 Desember 2026 dini hari WIB: BRI Super League (Liga Indonesia), Premier League Inggris, LaLiga Spanyol, Serie A Italia, Bundesliga Jerman, dan Ligue 1 Prancis — lengkap dengan jam kick-off WIB dan siaran TV resmi.</p>
+{_bola_karakter("penendang")}
+<p class="updated">Terakhir diperbarui: 12 Desember 2026. Semua jam dalam WIB. Jadwal dan siaran dapat berubah — periksa pengumuman resmi liga dan stasiun TV.</p>
+{ad_slot()}
+<h2>BRI Super League (Liga Indonesia) — Sabtu, 12 Desember 2026</h2>
+<table class="data">
+<tr><th>Jam (WIB)</th><th>Pertandingan</th><th>Siaran TV / Streaming</th></tr>
+<tr><td class="num">15.30</td><td>Madura United vs Isenmulang Kalteng</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">19.00</td><td>Persija Jakarta vs Bali United</td><td>Indosiar, Vidio</td></tr>
+</table>
+{_bola_karakter("kiper")}
+<h2>Premier League Inggris — Sabtu malam s.d. Minggu dini hari</h2>
+<table class="data">
+<tr><th>Jam (WIB)</th><th>Pertandingan</th><th>Siaran TV / Streaming</th></tr>
+<tr><td class="num">22.00</td><td>Fulham vs Brentford</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">22.00</td><td>Ipswich Town vs Newcastle United</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">22.00</td><td>Liverpool vs Leeds United</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">00.30</td><td>Manchester City vs Chelsea</td><td>SCTV, Vidio</td></tr>
+</table>
+<p>Pertandingan pukul 00.30 WIB berlangsung pada Minggu, 13 Desember 2026 dini hari.</p>
+<h2>LaLiga Spanyol — Sabtu malam s.d. Minggu dini hari</h2>
+<table class="data">
+<tr><th>Jam (WIB)</th><th>Pertandingan</th><th>Siaran TV / Streaming</th></tr>
+<tr><td class="num">20.00</td><td>Levante vs Deportivo Alavés</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">22.15</td><td>Villarreal vs Rayo Vallecano</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">00.30</td><td>Málaga vs Barcelona</td><td>Periksa panduan TV resmi</td></tr>
+</table>
+<h2>Serie A Italia — Sabtu malam s.d. Minggu dini hari</h2>
+<table class="data">
+<tr><th>Jam (WIB)</th><th>Pertandingan</th><th>Siaran TV / Streaming</th></tr>
+<tr><td class="num">21.00</td><td>Cagliari vs Venezia</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">00.00</td><td>Lecce vs Sassuolo</td><td>Periksa panduan TV resmi</td></tr>
+</table>
+<h2>Bundesliga Jerman — Sabtu, 12 Desember 2026</h2>
+<table class="data">
+<tr><th>Jam (WIB)</th><th>Pertandingan</th><th>Siaran TV / Streaming</th></tr>
+<tr><td class="num">21.30</td><td>Borussia Dortmund vs Augsburg</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">21.30</td><td>VfB Stuttgart vs Union Berlin</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">21.30</td><td>1. FC Köln vs RB Leipzig</td><td>Periksa panduan TV resmi</td></tr>
+</table>
+<h2>Ligue 1 Prancis — Sabtu malam s.d. Minggu dini hari</h2>
+<table class="data">
+<tr><th>Jam (WIB)</th><th>Pertandingan</th><th>Siaran TV / Streaming</th></tr>
+<tr><td class="num">23.15</td><td>Paris Saint-Germain vs Paris FC</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">02.45</td><td>Angers vs Strasbourg</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">02.45</td><td>Brest vs Troyes</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">02.45</td><td>Le Havre vs Le Mans</td><td>Periksa panduan TV resmi</td></tr>
+<tr><td class="num">02.45</td><td>Nice vs Lens</td><td>Periksa panduan TV resmi</td></tr>
+</table>
+<p>Pertandingan pukul 02.45 WIB berlangsung pada Minggu, 13 Desember 2026 dini hari.</p>
+{ad_slot(box=True)}
+<h2>Cara nonton resmi</h2>
+<ul class="tight">
+<li><strong>BRI Super League:</strong> pertandingan Persija Jakarta vs Bali United disiarkan Indosiar dan streaming resmi di Vidio. Periksa panduan acara Indosiar dan aplikasi Vidio untuk pertandingan lainnya.</li>
+<li><strong>Premier League:</strong> Manchester City vs Chelsea disiarkan SCTV dan streaming resmi di Vidio. Pertandingan lain mengikuti pemegang hak siar resmi Premier League di Indonesia.</li>
+<li><strong>Liga Eropa lainnya:</strong> LaLiga, Serie A, Bundesliga, dan Ligue 1 disiarkan pemegang hak siar resmi masing-masing liga di Indonesia melalui TV berbayar dan aplikasi streaming resmi mereka.</li>
+<li>Gunakan hanya siaran TV dan layanan streaming resmi pemegang hak siar. Situs streaming ilegal berisiko malware, iklan berbahaya, dan melanggar hak cipta.</li>
+</ul>
+{_bola_karakter("selebrasi")}
+<h2>Pertanyaan yang sering ditanyakan</h2>
+<p><strong>Persija vs Bali United jam berapa?</strong> Persija Jakarta vs Bali United kick-off pukul 19.00 WIB pada Sabtu, 12 Desember 2026, disiarkan Indosiar dan streaming resmi di Vidio.</p>
+<p><strong>Man City vs Chelsea jam berapa?</strong> Manchester City vs Chelsea kick-off pukul 00.30 WIB pada Minggu, 13 Desember 2026 dini hari, disiarkan SCTV dan streaming resmi di Vidio.</p>
+<p><strong>Nonton jadwal bola hari ini di mana?</strong> Di siaran TV dan streaming resmi pemegang hak siar: Indosiar/Vidio untuk BRI Super League, SCTV/Vidio untuk pertandingan Premier League pilihan, dan TV berbayar atau aplikasi resmi pemegang hak siar untuk liga Eropa lainnya.</p>
+<p><strong>Apakah jadwal ini bisa berubah?</strong> Bisa. Jam kick-off dan pilihan siaran dapat berubah mengikuti keputusan liga, cuaca, dan stasiun TV. Periksa pengumuman resmi menjelang pertandingan.</p>
+<div class="note"><strong>Catatan:</strong> jadwal di halaman ini untuk Sabtu, 12 Desember 2026 sampai Minggu, 13 Desember 2026 dini hari WIB dan dapat berubah. Selalu periksa sumber resmi liga dan stasiun TV sebelum menonton.</div>
+<div class="related"><strong>Lihat juga:</strong>
+<a href="/jadwal-sholat.html">Jadwal sholat Desember 2026</a>
+<a href="/libur-sekolah.html">Jadwal libur sekolah</a>
+<a href="/harga-emas.html">Harga emas hari ini</a>
+<a href="/index.html">Beranda</a></div>
+"""
+    return render("id", "jadwal-bola.html",
+                 "Jadwal Bola Hari Ini — Sabtu, 12 Desember 2026 | Info Harian",
+                 "Jadwal bola hari ini Sabtu 12 Desember 2026: BRI Super League Liga Indonesia, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1 — jam kick-off WIB dan siaran TV resmi.",
+                 "Jadwal bola hari ini", body)
+
+
 PAGES_ID = [
     page_index_id, page_emas_id, page_emas_dunia_id, page_bitcoin_id,
     page_bbm_id, page_minyak_dunia_id, page_kurs_id, page_kurs_dunia_id,
     page_libur_id, page_bsu_id, page_cpns_id,
-    page_jadwal_sholat_id,
+    page_jadwal_sholat_id, page_jadwal_bola_id,
     page_tentang_id, page_kontak_id, page_privasi_id,
 ]
 
@@ -1568,7 +1704,7 @@ SITEMAP_PAGES = [
     "index.html", "harga-emas.html", "harga-emas-dunia.html",
     "harga-bitcoin.html", "harga-bbm.html", "harga-minyak-dunia.html",
     "kurs-dollar.html", "kurs-mata-uang-dunia.html",
-    "libur-sekolah.html", "jadwal-sholat.html", "cek-bsu.html", "cpns-2026.html", "tentang.html",
+    "libur-sekolah.html", "jadwal-sholat.html", "jadwal-bola.html", "cek-bsu.html", "cpns-2026.html", "tentang.html",
     "kontak.html", "kebijakan-privasi.html",
     "en/index.html", "en/gold-price.html", "en/world-gold-price.html",
     "en/bitcoin-price.html", "en/usd-to-idr.html",
